@@ -47,7 +47,18 @@ dialog{padding:0;width:min(950px,95vw);max-height:97dvh;border-radius:18px;color
 @media(max-width:660px){.nav .hunt{display:inline-flex}.nav .tools{gap:5px}.nav #downloads,.nav .btn{padding:6px 8px}.nav .brand{gap:5px}.nav #downloads svg{display:none}.nav{padding-block:8px}}
 @media(max-width:373px){.nav .brand svg{display:none}.nav #downloads,.nav .btn{font-size:11px;padding-inline:6px}.nav .brand{font-size:13px}.nav .tools{gap:4px}}
 @media(max-width:365px){.fix{padding:10px 8px;gap:5px}.fix>div:first-child{font-size:12px}.fix a.watch{font-size:11px;padding:8px}}
-</style></head><body>
+</style><script>// Listen before parsing the eager thumbnails, not only after DOMContentLoaded.
+document.addEventListener('error',event=>{
+ const picture=event.target;
+ if(!(picture instanceof HTMLImageElement)||!picture.closest('#cards'))return;
+ const n=Number(picture.dataset.retry||0)+1;
+ if(n>2){picture.alt=picture.closest('button')?.getAttribute('aria-label')||'모션 영상';return}
+ picture.dataset.retry=n;
+ const next=new URL(picture.src);
+ next.searchParams.set('retry',n);
+ setTimeout(()=>{if(picture.isConnected)picture.src=next.href},n===1?280:850);
+},true);
+</script></head><body>
 <main>
 <nav class="nav spread"><div class="brand"><svg aria-hidden="true" width="25" height="29" viewBox="0 0 32 37" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2 9 9l3 15h8l3-15ZM16 9v15M5 21l4 5h14l4-5M16 26v7m-3 1h6"/><path d="M3 15h4m18 0h4" opacity=".45"/></svg> 잿빛 심연 <span>/</span><small>모션 라이브러리</small></div>
 <div class="tools">
