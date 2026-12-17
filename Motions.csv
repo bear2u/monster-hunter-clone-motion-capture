@@ -1,0 +1,69 @@
+﻿코드,구분,동작,분류,입력·구간,원본 트랙,시작 프레임,끝 프레임,프레임 수,초,프레임률,분리 기준 명중 프레임,분리 기준 지면 고정,분리 기준 주요 프레임,연관 동작,3D 파일 경로,분리 영상,비교 영상
+G01,게임,3연속 모아찍기,찍기와 회수,풀차징 후 한 번 놓기,triple,0,334,335,5.5833,60,114 / 180 / 256,119–143 / 185–212 / 261–317,119,G05,Motions/G01/G01.html,Motions/G01/G01.mp4,Motions/G01/G01_Pair.mp4
+G02,게임,1타 · 첫 내려찍기,찍기와 회수,풀차징 · 첫 타격,triple,0,152,153,2.55,60,114,119–143,119,G03,Motions/G02/G02.html,Motions/G02/G02.mp4,Motions/G02/G02_Pair.mp4
+G03,게임,2타 · 다시 올려찍기,찍기와 회수,1타에서 자동 연결,triple,144,221,78,1.3,60,36,41–68,41,G04,Motions/G03/G03.html,Motions/G03/G03.mp4,Motions/G03/G03_Pair.mp4
+G04,게임,3타 · 마지막 내려찍기,찍기와 회수,2타에서 자동 연결,triple,213,334,122,2.0333,60,43,48–104,48,G05,Motions/G04/G04.html,Motions/G04/G04.mp4,Motions/G04/G04_Pair.mp4
+G05,게임,단발 모아찍기,찍기와 회수,풀차징 후 놓기,single,0,190,191,3.1833,60,114,137–172,137,V01,Motions/G05/G05.html,Motions/G05/G05.mp4,Motions/G05/G05_Pair.mp4
+G06,게임,지면 고정과 회수,찍기와 회수,단발 모아찍기 후반,single,129,190,62,1.0333,60,,8–43,23,G04,Motions/G06/G06.html,Motions/G06/G06.mp4,Motions/G06/G06_Pair.mp4
+G07,게임,회전 가로베기,가로베기,단발 회수 직후 2,single,191,281,91,1.5167,60,32,,32,G09,Motions/G07/G07.html,Motions/G07/G07.mp4,Motions/G07/G07_Pair.mp4
+G08,게임,3연타 후 회전베기,가로베기,3타 회수 직후 2,triple,335,427,93,1.55,60,33,,33,G07,Motions/G08/G08.html,Motions/G08/G08.mp4,Motions/G08/G08_Pair.mp4
+G09,게임,기본 가로베기,가로베기,2 짧게,side,0,81,82,1.3667,60,26,,26,V04,Motions/G09/G09.html,Motions/G09/G09.mp4,Motions/G09/G09_Pair.mp4
+G10,게임,단발에서 회전까지,가로베기,4 풀차징 후 회수하고 2,single,0,281,282,4.7,60,114 / 223,137–172,223,G01,Motions/G10/G10.html,Motions/G10/G10.mp4,Motions/G10/G10_Pair.mp4
+G11,게임,기본 내려베기,내려베기,1 짧게,tap,0,105,106,1.7667,60,31,57–86,57,V03,Motions/G11/G11.html,Motions/G11/G11.mp4,Motions/G11/G11_Pair.mp4
+G12,게임,1단계 모아베기,내려베기,첫 번째 빛에 놓기,low,0,124,125,2.0833,60,61,74–105,74,G13,Motions/G12/G12.html,Motions/G12/G12.mp4,Motions/G12/G12_Pair.mp4
+G13,게임,2단계 모아베기,내려베기,두 번째 빛에 놓기,mid,6,147,142,2.3667,60,95,,95,G12,Motions/G13/G13.html,Motions/G13/G13.mp4,Motions/G13/G13_Pair.mp4
+G14,게임,강 모아베기,내려베기,태클 직후 1 모으기,tackle,124,276,153,2.55,60,97,,97,G15,Motions/G14/G14.html,Motions/G14/G14.mp4,Motions/G14/G14_Pair.mp4
+G15,게임,참 모아베기,내려베기,세 번째 1을 2단계에 놓기,chain,190,381,192,3.2,60,66 / 118,138–173,138,V05,Motions/G15/G15.html,Motions/G15/G15.mp4,Motions/G15/G15_Pair.mp4
+G16,게임,수동 모아베기 연계,내려베기,1을 세 번 따로 모으기,chain,6,381,376,6.2667,60,86 / 165 / 250 / 302,322–357,322,G01,Motions/G16/G16.html,Motions/G16/G16.mp4,Motions/G16/G16_Pair.mp4
+G17,게임,기본 올려베기,상쇄와 추격,상쇄 없이 3 짧게,empty,0,94,95,1.5833,60,21,,21,G18,Motions/G17/G17.html,Motions/G17/G17.mp4,Motions/G17/G17_Pair.mp4
+G18,게임,돌진 상쇄,상쇄와 추격,돌진에 맞춰 3,counter,59,126,68,1.1333,60,24,,24,V06,Motions/G18/G18.html,Motions/G18/G18.mp4,Motions/G18/G18_Pair.mp4
+G19,게임,앞발 상쇄,상쇄와 추격,앞발 공격에 맞춰 3,foreleg,71,142,72,1.2,60,21,,21,G18,Motions/G19/G19.html,Motions/G19/G19.mp4,Motions/G19/G19_Pair.mp4
+G20,게임,추격 베기,상쇄와 추격,상쇄 성공 후 2,counter,127,222,96,1.6,60,33,,33,V07,Motions/G20/G20.html,Motions/G20/G20.mp4,Motions/G20/G20_Pair.mp4
+G21,게임,상쇄에서 추격까지,상쇄와 추격,돌진 상쇄 후 2,counter,59,222,164,2.7333,60,24 / 101,,24,V06,Motions/G21/G21.html,Motions/G21/G21.mp4,Motions/G21/G21_Pair.mp4
+G22,게임,가드,방어와 힘겨루기,R 유지 후 놓기,block,0,130,131,2.1833,60,,,65,V08,Motions/G22/G22.html,Motions/G22/G22.mp4,Motions/G22/G22_Pair.mp4
+G23,게임,힘겨루기,방어와 힘겨루기,R로 가드 후 1 세 번,clash,64,160,97,1.6167,60,65,,65,V09,Motions/G23/G23.html,Motions/G23/G23.mp4,Motions/G23/G23_Pair.mp4
+G24,게임,힘겨루기 후 추격,상쇄와 추격,힘겨루기 성공 후 2,clash,161,253,93,1.55,60,32,,32,G20,Motions/G24/G24.html,Motions/G24/G24.mp4,Motions/G24/G24_Pair.mp4
+G25,게임,집중 끌어베기,집중과 태클,상처 가까이에서 E,focus,66,259,194,3.2333,60,30 / 51 / 69 / 86 / 108,,108,V11,Motions/G25/G25.html,Motions/G25/G25.mp4,Motions/G25/G25_Pair.mp4
+G26,게임,집중 가로베기,집중과 태클,상처가 없을 때 E,plain,0,84,85,1.4167,60,27,,27,G09,Motions/G26/G26.html,Motions/G26/G26.mp4,Motions/G26/G26_Pair.mp4
+G27,게임,어깨 태클,집중과 태클,1을 모으다가 Space,tackle,43,123,81,1.35,60,59,,59,G14,Motions/G27/G27.html,Motions/G27/G27.mp4,Motions/G27/G27_Pair.mp4
+G28,게임,도약 내려베기,도약과 회피,탑승 중 1,jump,70,151,82,1.3667,60,43,,43,V14,Motions/G28/G28.html,Motions/G28/G28.mp4,Motions/G28/G28_Pair.mp4
+G29,게임,납도와 발도,납도와 발도,X로 납도 후 X로 발도,sheath,0,126,127,2.1167,60,,,65,V13,Motions/G29/G29.html,Motions/G29/G29.mp4,Motions/G29/G29_Pair.mp4
+G30,게임,가드로 받아내기,방어와 힘겨루기,돌진이 닿을 때까지 R 유지,guard,94,198,105,1.75,60,,,40,G22,Motions/G30/G30.html,Motions/G30/G30.mp4,Motions/G30/G30_Pair.mp4
+G31,게임,구르기,도약과 회피,서 있는 상태에서 Space,roll,0,60,61,1.0167,60,,,21,V18,Motions/G31/G31.html,Motions/G31/G31.mp4,Motions/G31/G31_Pair.mp4
+G32,게임,피격과 자세 회복,방어와 힘겨루기,가드를 풀고 돌진에 맞은 경우,block,123,193,71,1.1833,60,,,11,G30,Motions/G32/G32.html,Motions/G32/G32.mp4,Motions/G32/G32_Pair.mp4
+G33,게임,납도,납도와 발도,대검을 들고 X,sheath,0,44,45,0.75,60,,,24,G34,Motions/G33/G33.html,Motions/G33/G33.mp4,Motions/G33/G33_Pair.mp4
+G34,게임,발도,납도와 발도,검을 등에 멘 상태에서 X,sheath,56,126,71,1.1833,60,,,9,G33,Motions/G34/G34.html,Motions/G34/G34.mp4,Motions/G34/G34_Pair.mp4
+G35,게임,앞발 상쇄 후 추격,상쇄와 추격,앞발 상쇄 후 2,foreleg,143,240,98,1.6333,60,33,,33,G20,Motions/G35/G35.html,Motions/G35/G35.mp4,Motions/G35/G35_Pair.mp4
+G36,게임,연계 첫 모아베기,내려베기,수동 연계의 첫 번째 1,chain,6,108,103,1.7167,60,86,,86,G37,Motions/G36/G36.html,Motions/G36/G36.mp4,Motions/G36/G36_Pair.mp4
+G37,게임,연계 강 모아베기,내려베기,첫 모아베기 직후 1,chain,109,189,81,1.35,60,62,,62,G14,Motions/G37/G37.html,Motions/G37/G37.mp4,Motions/G37/G37_Pair.mp4
+G38,게임,참 모아베기 · 첫 타,내려베기,참 모아베기의 가벼운 첫 베기,chain,190,277,88,1.4667,60,66,,66,G39,Motions/G38/G38.html,Motions/G38/G38.mp4,Motions/G38/G38_Pair.mp4
+G39,게임,참 모아베기 · 마지막 타,내려베기,첫 타 뒤 자동으로 연결,chain,270,381,112,1.8667,60,38,58–93,58,G38,Motions/G39/G39.html,Motions/G39/G39.mp4,Motions/G39/G39_Pair.mp4
+G40,게임,집중 베기 · 진입,집중과 태클,상처에 접근해 E,focus,66,116,51,0.85,60,30,,30,G41,Motions/G40/G40.html,Motions/G40/G40.mp4,Motions/G40/G40_Pair.mp4
+G41,게임,집중 베기 · 연속 끌기,집중과 태클,상처를 따라 세 번 끌기,focus,109,163,55,0.9167,60,8 / 26 / 43,,26,G42,Motions/G41/G41.html,Motions/G41/G41.mp4,Motions/G41/G41_Pair.mp4
+G42,게임,집중 베기 · 마무리,집중과 태클,끌어베기 후 마지막 일격,focus,155,259,105,1.75,60,19,,19,G40,Motions/G42/G42.html,Motions/G42/G42.mp4,Motions/G42/G42_Pair.mp4
+G43,게임,힘겨루기 · 밀어내기,방어와 힘겨루기,힘겨루기 승리 직후,clash,104,160,57,0.95,60,25,,25,G24,Motions/G43/G43.html,Motions/G43/G43.mp4,Motions/G43/G43_Pair.mp4
+V01,참고 영상,모아베기,찍기와 회수,원본 F240–417,03_charge,240,417,178,5.9393,30000/1001,,,148,G05,Motions/V01/V01.html,Motions/V01/V01.mp4,Motions/V01/V01_Pair.mp4
+V02,참고 영상,모아베기 · 내려찍기,찍기와 회수,원본 F350–417,03_charge,350,417,68,2.2689,30000/1001,,,38,G02,Motions/V02/V02.html,Motions/V02/V02.mp4,Motions/V02/V02_Pair.mp4
+V03,참고 영상,발도 내려베기,내려베기,원본 F418–467,04_chain,418,467,50,1.6683,30000/1001,,,31,G11,Motions/V03/V03.html,Motions/V03/V03.mp4,Motions/V03/V03_Pair.mp4
+V04,참고 영상,재발도 가로베기,가로베기,원본 F534–667,04_chain,534,667,134,4.4711,30000/1001,,,24,G09,Motions/V04/V04.html,Motions/V04/V04.mp4,Motions/V04/V04_Pair.mp4
+V05,참고 영상,회전 도약 마무리,내려베기,원본 F1250–1315,10_finish,1250,1315,66,2.2022,30000/1001,,,52,G15,Motions/V05/V05.html,Motions/V05/V05.mp4,Motions/V05/V05_Pair.mp4
+V06,참고 영상,회전 상쇄 올려베기,상쇄와 추격,원본 F754–808,06_counter,754,808,55,1.8352,30000/1001,,,28,G18,Motions/V06/V06.html,Motions/V06/V06.mp4,Motions/V06/V06_Pair.mp4
+V07,참고 영상,도약 추격 베기,상쇄와 추격,원본 F809–891,06_counter,809,891,83,2.7694,30000/1001,,,63,G20,Motions/V07/V07.html,Motions/V07/V07.mp4,Motions/V07/V07_Pair.mp4
+V08,참고 영상,가드와 반격,방어와 힘겨루기,원본 F668–753,05_guard,668,753,86,2.8695,30000/1001,,,47,G22,Motions/V08/V08.html,Motions/V08/V08.mp4,Motions/V08/V08_Pair.mp4
+V09,참고 영상,가드와 힘겨루기,방어와 힘겨루기,원본 F1103–1177,08_clash,1103,1177,75,2.5025,30000/1001,,,55,G23,Motions/V09/V09.html,Motions/V09/V09.mp4,Motions/V09/V09_Pair.mp4
+V10,참고 영상,회전 이탈과 밀어내기,방어와 힘겨루기,원본 F1178–1249,09_break,1178,1249,72,2.4024,30000/1001,,,40,G23,Motions/V10/V10.html,Motions/V10/V10.mp4,Motions/V10/V10_Pair.mp4
+V11,참고 영상,집중 회전 베기,집중과 태클,원본 F892–1016,07_focus,892,1016,125,4.1708,30000/1001,,,77,G25,Motions/V11/V11.html,Motions/V11/V11.mp4,Motions/V11/V11_Pair.mp4
+V12,참고 영상,끌어베기와 회수,집중과 태클,원본 F1017–1102,07_focus,1017,1102,86,2.8695,30000/1001,,,56,G25,Motions/V12/V12.html,Motions/V12/V12.mp4,Motions/V12/V12_Pair.mp4
+V13,참고 영상,준비와 발도,납도와 발도,원본 F0–42,01_draw,0,42,43,1.4348,30000/1001,,,13,G29,Motions/V13/V13.html,Motions/V13/V13.mp4,Motions/V13/V13_Pair.mp4
+V14,참고 영상,도약 내려베기,도약과 회피,원본 F89–145,02_swing,89,145,57,1.9019,30000/1001,,,46,G28,Motions/V14/V14.html,Motions/V14/V14.mp4,Motions/V14/V14_Pair.mp4
+V15,참고 영상,회피와 납도,납도와 발도,원본 F468–533,04_chain,468,533,66,2.2022,30000/1001,,,25,G29,Motions/V15/V15.html,Motions/V15/V15.mp4,Motions/V15/V15_Pair.mp4
+V16,참고 영상,가드로 버티기,방어와 힘겨루기,원본 F668–726,05_guard,668,726,59,1.9686,30000/1001,,,40,G30,Motions/V16/V16.html,Motions/V16/V16.mp4,Motions/V16/V16_Pair.mp4
+V17,참고 영상,가드 후 내려베기,방어와 힘겨루기,원본 F727–753,05_guard,727,753,27,0.9009,30000/1001,,,16,G11,Motions/V17/V17.html,Motions/V17/V17.mp4,Motions/V17/V17_Pair.mp4
+V18,참고 영상,회피 구르기,도약과 회피,원본 F468–503,04_chain,468,503,36,1.2012,30000/1001,,,15,G31,Motions/V18/V18.html,Motions/V18/V18.mp4,Motions/V18/V18_Pair.mp4
+V19,참고 영상,회피 후 납도,납도와 발도,원본 F504–533,04_chain,504,533,30,1.001,30000/1001,,,18,G33,Motions/V19/V19.html,Motions/V19/V19.mp4,Motions/V19/V19_Pair.mp4
+V20,참고 영상,추격 도약,상쇄와 추격,원본 F809–852,06_counter,809,852,44,1.4681,30000/1001,,,18,G35,Motions/V20/V20.html,Motions/V20/V20.mp4,Motions/V20/V20_Pair.mp4
+V21,참고 영상,추격 내려베기,상쇄와 추격,원본 F847–891,06_counter,847,891,45,1.5015,30000/1001,,,25,G20,Motions/V21/V21.html,Motions/V21/V21.mp4,Motions/V21/V21_Pair.mp4
+V22,참고 영상,집중 끌어베기,집중과 태클,원본 F978–1016,07_focus,978,1016,39,1.3013,30000/1001,,,11,G41,Motions/V22/V22.html,Motions/V22/V22.mp4,Motions/V22/V22_Pair.mp4
+V23,참고 영상,대검 들어 회수,찍기와 회수,원본 F1061–1102,07_focus,1061,1102,42,1.4014,30000/1001,,,14,G06,Motions/V23/V23.html,Motions/V23/V23.mp4,Motions/V23/V23_Pair.mp4
+V24,참고 영상,맞붙어 버티기,방어와 힘겨루기,원본 F1134–1177,08_clash,1134,1177,44,1.4681,30000/1001,,,25,G23,Motions/V24/V24.html,Motions/V24/V24.mp4,Motions/V24/V24_Pair.mp4
+V25,참고 영상,이탈 후 밀어내기,방어와 힘겨루기,원본 F1197–1249,09_break,1197,1249,53,1.7684,30000/1001,,,22,G43,Motions/V25/V25.html,Motions/V25/V25.mp4,Motions/V25/V25_Pair.mp4

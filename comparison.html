@@ -1,0 +1,57 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>구르기와 도약 내려베기 · 잿빛 심연</title><style>*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color-scheme:dark;--bg:#0b1119;--ink:#eef4f8;--text:#c8d7e2;--sub:#97adbe;--line:#273746;--panel:#111d29;--pan2:#162636;--mint:#85e9d3;--gold:#ffca87;--mono:"SFMono-Regular",Menlo,Consolas,monospace}
+html{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:14px;letter-spacing:-.012em;line-height:1.45;word-break:keep-all}
+body{margin:0}button,a,select,summary{cursor:pointer;touch-action:manipulation;font:inherit;text-decoration:none;color:inherit;letter-spacing:-.012em}button,select,.btn{background:#152333;border:1px solid #2b4053;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:7px 12px;min-height:34px;white-space:nowrap;color:#cfdee9;font-weight:550;font-size:13px;line-height:1.3}
+select{padding-right:6px;max-width:100%}button:not(:disabled):hover,.btn:hover,select:hover{color:white;background:#213449;border-color:#476176}button:active:not(:disabled),.btn:active{transform:translateY(1px)}button:disabled,select:disabled{opacity:.4;cursor:default}
+button[data-on=true],.btn[data-on=true]{background:#193b3e;color:var(--mint);border-color:#337169}
+button.primary,a.primary,button.primary:hover,a.primary:hover{background:var(--mint);border-color:transparent;color:#082626;font-weight:750}a.primary:hover,button.primary:hover{filter:brightness(1.08)}
+a:not(.btn):hover{color:var(--mint)}:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+svg{vertical-align:middle;flex-shrink:0}.row,.tools,.spread,.brand{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spread{justify-content:space-between}.tools{gap:6px}.brand{gap:11px;font-weight:700;letter-spacing:-.023em;font-size:15px}.brand svg{color:var(--mint)}.brand small{color:var(--sub);font-weight:500;font-size:13px;letter-spacing:.004em}.brand span{color:#425566}
+main{max-width:1640px;margin:0 auto;padding:0 clamp(16px,3.6vw,62px) 32px}
+.nav{min-height:65px;border-bottom:1px solid #243240;padding:10px 0}
+.nav .btn{background:transparent;color:var(--text);border-color:var(--line)}.nav .btn:hover{background:var(--panel);color:#fff}
+.mono,.code,.key,output{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:0}.dim{color:var(--sub)}.mint,.code{color:var(--mint)}.gold{color:var(--gold)}.code{font-size:14px;letter-spacing:.04em;font-weight:650}.key{font-weight:600;border-radius:5px;border:1px solid #4c5360;background:#1d2935;color:var(--gold);padding:3px 7px;line-height:1.2;display:inline-block}
+h1,h2,h3,h4,p{margin:0}h1{letter-spacing:-.04em;line-height:1.18;font-size:clamp(26px,2.25vw,36px)}h2{font-size:22px;letter-spacing:-.032em}
+h3{font-size:16px}.intro{padding:23px 0 19px;gap:15px}.intro .row{gap:13px}.intro .code{background:#153638;border-radius:8px;line-height:1;padding:8px 9px}
+.meta{font-size:13px;color:#a9bfce;line-height:1.5}.meta span+span:before{content:"·";margin:0 8px;color:#5f798e}
+.panel{border:1px solid var(--line);background:var(--panel);border-radius:14px;overflow:hidden}
+footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);line-height:1.75}
+@media(max-width:660px){html{font-size:13px}main{padding-inline:12px}.nav{min-height:54px;gap:6px}.brand small,.brand span{display:none}.brand{gap:7px;font-size:14px}.intro{padding:17px 0 12px;gap:10px}.btn,button,select{padding:6px 9px;min-height:34px;font-size:12px}.nav .btn{font-size:12px;padding:6px 9px}.intro .row{gap:8px}.meta{font-size:12px}.panel{border-radius:11px}.intro .code{padding:6px 7px}.code{font-size:13px}}
+
+
+main{max-width:1280px;padding-bottom:64px}header{padding-block:24px 18px}h1{font-size:clamp(25px,3vw,35px);letter-spacing:-.04em}header p{margin-top:8px}.dim,p{color:#afc2d1;font-size:15px;line-height:1.72}
+video{width:100%;display:block;aspect-ratio:16/9;background:#111d29;border-radius:12px 12px 0 0}
+.watch{border:1px solid #263a4c;border-radius:13px;background:var(--panel);overflow:hidden}.bar{padding:13px 15px;gap:10px}.clips{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}.clips article{padding:19px}.clips .mono{color:var(--mint);font-size:15px}.clips h2{font-size:21px;letter-spacing:-.03em}.clips p{font-size:14px;margin:10px 0 16px}.mono{font-family:var(--mono)}.delta{color:#c2d3dd;font-weight:500}strong{color:var(--mint)}.hint{font-size:13px;color:var(--sub)}.still{color:var(--gold)}.bar button{min-width:10em}
+@media(max-width:760px){.clips{grid-template-columns:1fr}.bar{flex-direction:column;align-items:stretch}.bar .tools{display:grid;grid-template-columns:1fr 1fr}.bar button{min-width:0;font-size:12px}.hint{text-align:center}main{padding-inline:13px}.nav small,.brand span{display:none}.clips article{padding:15px}.clips .tools>*{flex:auto;text-align:center}.nav .btn{font-size:12px}.clips h2{font-size:18px}.clips .delta{font-size:13px}header p{font-size:14px}}
+</style></head><body><main>
+<nav class="nav spread"><a class="brand" href="index.html"><svg aria-hidden="true" width="25" height="29" viewBox="0 0 32 37" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2 9 9l3 15h8l3-15ZM16 9v15M5 21l4 5h14l4-5M16 26v7m-3 1h6"/><path d="M3 15h4m18 0h4" opacity=".45"/></svg> 잿빛 심연 <span>/</span> <small>대검 모션</small></a><div class="tools"><a class="btn" href="index.html">전체 목록</a><a class="btn primary" href="Cinder_v2_9_9_Hunt.html">게임 열기 ↗</a></div></nav>
+<header class="spread"><div><h1>구르기와 도약 내려베기</h1><p>왼쪽은 수정 전, 오른쪽은 수정 후입니다. 같은 입력의 실제 플레이를 먼저 보고, 3D로 검날과 지면을 확인하세요.</p></div><a class="btn" href="Cinder_v2_9_9_Before_After.mp4" download>비교 영상 저장 ↓</a></header>
+<div class="watch">
+<video id="v" preload="metadata" controls playsinline src="Cinder_v2_9_9_Before_After.mp4" poster="G31_Before_After.jpg" aria-label="V2.9.8과 V2.9.9의 지면 통과 비교 영상"></video>
+<div class="spread bar"><div class="tools"><button data-id="G31" data-on="true">00:00　구르기</button><button data-id="G28">00:08　도약 내려베기</button></div><div class="hint">1920 × 1080　·　60 fps　·　실시간 → 확대 → 3D</div></div></div>
+<div class="clips">
+<article class="panel"><div class="spread"><h2><span class="mono">G31</span>　구르기</h2><span class="delta">지면 통과　21 → <strong>0</strong> / 61 프레임</span></div>
+<p>몸이 한 바퀴 돌 때 대검을 옆으로 펼칩니다. 회전이 끝난 뒤 일어설 때까지 검이 땅을 통과하지 않도록 손잡이와 각도를 조정했습니다.</p>
+<div class="tools"><button class="still" data-hold="G31">F029에서 멈춤</button><a class="btn" href="Motions/G31/G31.html?frame=29">3D 보기</a><a class="btn" href="G31_Before_After.jpg">큰 이미지</a><a class="btn" href="Motions/G31/G31_Source.mp4" download>게임 영상 ↓</a></div></article>
+<article class="panel"><div class="spread"><h2><span class="mono">G28</span>　도약 내려베기</h2><span class="delta">지면 통과　13 → <strong>0</strong> / 82 프레임</span></div>
+<p>손잡이를 축으로 검을 기울여 아래로 튀어나온 날까지 지면 위에 둡니다. 두 버전 모두 F043에서 명중하며 피해량은 324입니다.</p>
+<div class="tools"><button class="still" data-hold="G28">F064에서 멈춤</button><a class="btn" href="Motions/G28/G28.html?frame=64">3D 보기</a><a class="btn" href="G28_Before_After.jpg">큰 이미지</a><a class="btn" href="Motions/G28/G28_Source.mp4" download>게임 영상 ↓</a></div></article></div>
+<p class="hint">프레임 번호는 각 동작의 첫 장면을 F000으로 둡니다. 금색 점선은 검에서 지면과 가장 가까운 지점의 바닥 높이를 표시합니다. 음수는 검이 지면 아래로 내려간 깊이입니다. 수치는 게임 좌표 단위입니다. 회수 동작이 있는 모아찍기의 지면 고정은 유지했습니다.</p>
+</main>
+<script>
+const v=document.querySelector('#v'),c={"G31": {"start": 0.0, "freeze": 4.4, "end": 8.2}, "G28": {"start": 8.2, "freeze": 12.383333333333333, "end": 15.916666666666666}},btns=[...document.querySelectorAll('[data-id]')];
+const key=()=>location.hash==='#G28'?'G28':'G31';
+function active(){btns.forEach(b=>{b.dataset.on=String(b.dataset.id===(v.currentTime+.001>=c.G28.start?'G28':'G31'));b.setAttribute('aria-pressed',b.dataset.on)})}
+function go(k,freeze,play){
+ v.pause(); v.currentTime=c[k][freeze?'freeze':'start']+(freeze?.12:0);
+ if(play)v.play().catch(()=>{});active();
+}
+function jump(k,hold){history.replaceState({},'','#'+k);go(k,hold,!hold);if(hold)v.scrollIntoView({block:'center',behavior:'smooth'})}
+btns.forEach(b=>b.onclick=()=>jump(b.dataset.id,false));
+document.querySelectorAll('[data-hold]').forEach(b=>b.onclick=()=>jump(b.dataset.hold,true));
+v.addEventListener('timeupdate',active);window.addEventListener('hashchange',()=>go(key(),false,false));
+if(key()==='G28'){
+ v.poster='G28_Before_After.jpg';const ready=()=>go('G28',false,false);
+ if(v.readyState>=1)ready();else v.addEventListener('loadedmetadata',ready,{once:true});
+}
+</script></body></html>

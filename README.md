@@ -1,0 +1,52 @@
+# 잿빛 심연 · 대검 모션 라이브러리
+
+게임 동작 43개와 참고 영상에서 추정한 동작 25개를 프레임 단위로 비교합니다.
+
+[모션 목록](https://bear2u.github.io/monster-hunter-clone-motion-capture/) · [수정 전후 영상](https://bear2u.github.io/monster-hunter-clone-motion-capture/comparison.html) · [게임 실행](https://bear2u.github.io/monster-hunter-clone-motion-capture/Cinder_v2_9_9_Hunt.html) · [사용 방법](https://bear2u.github.io/monster-hunter-clone-motion-capture/README.html)
+
+| 동작 | 게임 기록 | 참고 영상 |
+|---|---|---|
+| 구르기 | [G31](https://bear2u.github.io/monster-hunter-clone-motion-capture/Motions/G31/G31.html?frame=29) | [V18](https://bear2u.github.io/monster-hunter-clone-motion-capture/Motions/V18/V18.html) |
+| 도약 내려베기 | [G28](https://bear2u.github.io/monster-hunter-clone-motion-capture/Motions/G28/G28.html?frame=64) | [V14](https://bear2u.github.io/monster-hunter-clone-motion-capture/Motions/V14/V14.html) |
+
+![구르기 수정 전후](G31_Before_After.jpg)
+
+## 목록에서 한 동작 고르기
+
+썸네일을 누르면 분리한 동작이 반복됩니다. 원본 구간은 게임 화면이나 참고 영상 버튼을 누르세요. 나란히 비교에서는 원본과 모션을 함께 실시간으로 한 번, 반속으로 한 번 재생합니다. 게임 구간에는 소리가 있습니다. 참고 영상 구간과 분리 영상, 비교 영상에는 소리가 없습니다.
+
+## 3D 보기
+
+드래그로 회전하고 휠로 확대합니다. Shift를 누르고 드래그하면 화면을 옮길 수 있습니다. 스페이스로 재생과 정지를 바꾸고 ← 또는 →로 한 프레임씩 이동합니다. 대검만을 선택하거나 두 각도를 켜면 몸에 가려진 검의 방향을 볼 수 있습니다. R을 누르면 시점이 초기화됩니다.
+
+## 관절과 검의 위치 읽기
+
+G는 실제 게임에서 기록한 60 fps의 관절과 검 좌표입니다. V는 참고 영상의 초당 30000/1001프레임을 기준으로 추정한 자세입니다. 영상에서 가려진 검과 깊이는 오차가 있습니다. RGB MoCap은 인체 추정 결과로, 검의 위치는 별도로 계산합니다. 게임의 주황 표시는 명중과 방어 같은 사건, 민트색 구간은 검이 지면에 고정된 시점입니다.
+
+## 게임에서 직접 해 보기
+
+키보드로 조작합니다. 게임을 열고 G를 누르면 근접전이 시작됩니다. Space로 구르고, 탑승한 상태에서는 1로 도약 내려베기를 사용합니다. 지상에서는 1을 끝까지 모았다 놓으면 3연속 모아찍기, 4를 모았다 놓으면 단발입니다. 회수가 끝난 뒤 2로 회전 가로베기를 이어갑니다.
+
+## V2.9.9에서 바뀐 점
+
+구르기에서는 검을 몸 옆으로 펼칩니다. 도약 내려베기에서는 검날 아래쪽까지 지형에 맞게 기울기를 조절합니다. 같은 입력을 녹화한 G31은 61프레임 중 21프레임, G28은 82프레임 중 13프레임에서 검이 지면 아래로 내려갔습니다. 수정 후 두 구간 모두 0프레임입니다. 명중 시점과 피해량, 모아찍기 후의 지면 고정은 유지했습니다.
+
+## 자료 받기
+
+각 모션에서 분리 영상과 원본 구간, 나란히 비교한 장면, 주요 프레임을 열 수 있습니다. GLB에는 22개 관절과 대검 또는 대검만 들어 있습니다. BVH는 인체 추정, JSON은 3D 좌표, CSV는 프레임별 기록, NPZ는 인체 추정 데이터입니다. 목록의 다운로드에서는 동작별 MP4 묶음, 3D 자료와 Blender 장면을 받습니다.
+
+## 참고 영상
+
+V01–V25는 대검 무기 소개 영상에서 발췌한 25개 동작입니다. 같은 연계의 일부 구간은 서로 겹칩니다. 공개한 클립은 웹 재생에 맞춰 해상도와 용량을 조정했습니다. 각 모션의 원본 프레임 범위는 동작 목록 CSV에서 볼 수 있습니다.
+
+[Monster Hunter Wilds · 무기 소개 영상 대검 (한글 자막) · © CAPCOM](https://www.youtube.com/watch?v=PujB28TOG-I)
+
+## 로컬에서 실행하기
+
+저장소 루트에서 아래 명령어를 실행하고 [로컬 페이지](http://127.0.0.1:8000/)를 열어 주세요. 페이지에서 3D 보기와 원본의 프레임 대조 기능은 HTTP로 데이터를 읽습니다.
+
+~~~sh
+python3 -m http.server 8000 --bind 127.0.0.1
+~~~
+
+[제삼자 라이선스](THIRD_PARTY_LICENSES.txt)
