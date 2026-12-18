@@ -2,7 +2,25 @@
 
 게임 동작 43개와 참고 영상에서 추정한 동작 25개를 프레임 단위로 비교합니다.
 
-[모션 목록](https://bear2u.github.io/monster-hunter-clone-motion-capture/) · [수정 전후 영상](https://bear2u.github.io/monster-hunter-clone-motion-capture/comparison.html) · [게임 실행](https://bear2u.github.io/monster-hunter-clone-motion-capture/Cinder_v2_9_9_Hunt.html) · [사용 방법](https://bear2u.github.io/monster-hunter-clone-motion-capture/README.html)
+[모션 목록](https://bear2u.github.io/monster-hunter-clone-motion-capture/) · [타격 전후 비교](https://bear2u.github.io/monster-hunter-clone-motion-capture/impact.html#movie) · [스킬별 비교](https://bear2u.github.io/monster-hunter-clone-motion-capture/impact.html#G05) · [게임 실행](https://bear2u.github.io/monster-hunter-clone-motion-capture/Cinder_v2_9_10_Hunt.html) · [사용 방법](https://bear2u.github.io/monster-hunter-clone-motion-capture/README.html)
+
+## V2.9.10 대검 타격 전후 비교
+
+[수정한 13개 구간](https://bear2u.github.io/monster-hunter-clone-motion-capture/#updated)에서 **수정 전후**를 누르면 같은 입력에서 기록한 두 동작이 나란히 나타납니다. **원본 비교**는 게임 화면과 분리한 모션을 보여 줍니다. **타격만 반복**으로 명중 전후를 재생하거나 화살표 키로 한 프레임씩 움직일 수 있습니다.
+
+| 동작 | 주목할 부분 | 전투 비교 |
+|---|---|---|
+| [G05 단발 모아찍기](https://bear2u.github.io/monster-hunter-clone-motion-capture/impact.html#G05) | 4를 끝까지 모아 놓으면 F114에 맞고 F123에 박힙니다. 명중부터 지면까지 23프레임에서 9프레임으로 줄었습니다. | [00:09](https://bear2u.github.io/monster-hunter-clone-motion-capture/impact.html#movie/3) |
+| [G09 기본 가로베기](https://bear2u.github.io/monster-hunter-clone-motion-capture/impact.html#G09) | 2를 눌러 벨 때 닿은 뒤에도 검이 같은 방향으로 빠져나갑니다. | [00:27](https://bear2u.github.io/monster-hunter-clone-motion-capture/impact.html#movie/8) |
+| [G07 회전 가로베기](https://bear2u.github.io/monster-hunter-clone-motion-capture/impact.html#G07) | 단발 뒤 2를 누르면 쓰러진 보스의 턱이 밀리고 갈기가 뒤따릅니다. | [00:33](https://bear2u.github.io/monster-hunter-clone-motion-capture/impact.html#movie/10) |
+| [G15 참 모아베기](https://bear2u.github.io/monster-hunter-clone-motion-capture/impact.html#G15) | 첫 타에서 검이 되돌아가던 부분을 고쳤습니다. 끝 타는 명중 10프레임 뒤 지면에 닿습니다. | [00:40](https://bear2u.github.io/monster-hunter-clone-motion-capture/impact.html#movie/12) |
+| [G08 3연타 후 회전베기](https://bear2u.github.io/monster-hunter-clone-motion-capture/impact.html#G08) | 같은 시점에서 두 버전의 칼날을 비교할 수 있습니다. | [00:51](https://bear2u.github.io/monster-hunter-clone-motion-capture/impact.html#movie/15) |
+
+[실시간 플레이](https://bear2u.github.io/monster-hunter-clone-motion-capture/impact.html#play) · [프레임 측정표](https://bear2u.github.io/monster-hunter-clone-motion-capture/Motion_Review_43.csv) · [비교 영상 원본](https://github.com/bear2u/monster-hunter-clone-motion-capture/releases/download/motion-v3.2/Cinder_Impact_Review.mp4) · [플레이 영상 원본](https://github.com/bear2u/monster-hunter-clone-motion-capture/releases/download/motion-v3.2/Cinder_Play_60fps.mp4)
+
+## V2.9.9 구르기와 도약 내려베기
+
+[이전 비교 영상](https://bear2u.github.io/monster-hunter-clone-motion-capture/comparison.html) · [이전 게임](https://bear2u.github.io/monster-hunter-clone-motion-capture/Cinder_v2_9_9_Hunt.html)
 
 | 동작 | 게임 기록 | 참고 영상 |
 |---|---|---|
@@ -13,7 +31,7 @@
 
 ## 목록에서 한 동작 고르기
 
-썸네일을 누르면 분리한 동작이 반복됩니다. 원본 구간은 게임 화면이나 참고 영상 버튼을 누르세요. 나란히 비교에서는 원본과 모션을 함께 실시간으로 한 번, 반속으로 한 번 재생합니다. 게임 구간에는 소리가 있습니다. 참고 영상 구간과 분리 영상, 비교 영상에는 소리가 없습니다.
+썸네일을 누르면 분리한 동작이 반복됩니다. 원본 구간은 게임 화면이나 참고 영상 버튼을 누르세요. 나란히 비교에서는 원본과 모션을 함께 실시간으로 한 번, 반속으로 한 번 재생합니다. 게임 구간에는 소리가 있습니다. 참고 영상 구간과 분리 영상, 기존 원본 대조 영상에는 소리가 없습니다. V2.9.10의 전투 비교 영상에는 게임 소리가 있습니다.
 
 ## 3D 보기
 
@@ -33,7 +51,7 @@ G는 실제 게임에서 기록한 60 fps의 관절과 검 좌표입니다. V는
 
 ## 자료 받기
 
-각 모션에서 분리 영상과 원본 구간, 나란히 비교한 장면, 주요 프레임을 열 수 있습니다. GLB에는 22개 관절과 대검 또는 대검만 들어 있습니다. BVH는 인체 추정, JSON은 3D 좌표, CSV는 프레임별 기록, NPZ는 인체 추정 데이터입니다. 목록의 다운로드에서는 전체 오프라인 ZIP과 동작별 MP4 묶음, 3D 자료와 Blender 장면을 받습니다. 오프라인 ZIP은 압축을 풀고 폴더 안의 index.html을 열면 됩니다.
+각 모션에서 분리 영상과 원본 구간, 나란히 비교한 장면, 주요 프레임을 열 수 있습니다. GLB에는 22개 관절과 대검 또는 대검만 들어 있습니다. BVH는 인체 추정, JSON은 3D 좌표, CSV는 프레임별 기록, NPZ는 인체 추정 데이터입니다. 목록의 다운로드에서 원본 비교 영상과 플레이 영상, 동작별 MP4 묶음, 3D 자료와 Blender 장면을 받을 수 있습니다. 전체 오프라인 ZIP은 이전 V2.9.9 보관본입니다. 오프라인 ZIP은 압축을 풀고 폴더 안의 index.html을 열면 됩니다.
 
 ## 참고 영상
 
@@ -41,7 +59,7 @@ V01–V25는 대검 무기 소개 영상에서 발췌한 25개 동작입니다. 
 
 [Monster Hunter Wilds · 무기 소개 영상 대검 (한글 자막) · © CAPCOM](https://www.youtube.com/watch?v=PujB28TOG-I)
 
-[전체 오프라인 ZIP · 1.86 GB](https://github.com/bear2u/monster-hunter-clone-motion-capture/releases/download/motion-v3.1/Cinder_Motion_4.zip) · [동작별 ZIP과 체크섬](https://github.com/bear2u/monster-hunter-clone-motion-capture/releases/tag/motion-v3.1)
+[V2.9.9 전체 오프라인 ZIP · 1.86 GB](https://github.com/bear2u/monster-hunter-clone-motion-capture/releases/download/motion-v3.1/Cinder_Motion_4.zip) · [이전 릴리스와 체크섬](https://github.com/bear2u/monster-hunter-clone-motion-capture/releases/tag/motion-v3.1)
 
 ## 로컬에서 실행하기
 

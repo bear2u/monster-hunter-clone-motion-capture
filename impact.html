@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1117">
+<title>대검 타격 전후 비교 · 잿빛 심연 V2.9.10</title>
+<meta name="description" content="모아찍기와 가로베기의 수정 전후를 실제 전투와 3D 모션으로 비교합니다. 60fps 전투 영상, 13개 변경 구간과 검 궤적을 볼 수 있습니다.">
+<meta property="og:title" content="잿빛 심연 · 대검 타격 전후 비교"><meta property="og:image" content="https://bear2u.github.io/monster-hunter-clone-motion-capture/review/cover.jpg">
+<style>
+:root{color-scheme:dark;--ink:#0a1116;--bg:#101a21;--line:#273740;--f:#edf2f2;--muted:#9cafba;--a:#ffcc88;--b:#81e8cd;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 42% -40%,#23364300,#0a1116 76%),linear-gradient(120deg,#111d25,#090e12);color:var(--f);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;min-height:100vh;word-break:keep-all}
+button,input,a{color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
+button,a{cursor:pointer;text-decoration:none;white-space:nowrap;border:0;transition:background .16s,color .16s}
+button{padding:8px 12px;border-radius:7px;background:transparent;color:var(--muted);font-weight:600}
+a:hover,button:hover{color:white;background:#ffffff0d}
+button[aria-pressed=true],button[aria-current=true]{background:#1e3738;color:var(--b)}
+button:disabled{opacity:.35;pointer-events:none}
+:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+[hidden]{display:none!important}
+b,.mono,kbd{font-family:var(--mono);letter-spacing:-.025em;font-weight:500;font-variant-numeric:tabular-nums}
+nav,.bar,.flags,.row,.tabs,.info{display:flex;align-items:center;gap:10px}
+nav{margin:auto;border-bottom:1px solid var(--line);padding:18px 0;flex-wrap:wrap;gap:14px}
+main{width:min(1570px,94vw);margin:auto;padding-bottom:35px}
+strong.logo{font:700 20px/1.15 -apple-system,sans-serif;display:flex;align-items:center;gap:11px;letter-spacing:.15em;color:var(--a)}
+.logo svg{width:29px;height:35px}
+small,.soft{color:var(--muted);font-size:13px}
+nav b{color:#98aab2;font-size:12px}
+.spacer{flex:1}
+nav a,.link{padding:9px 15px;font-size:14px;border-radius:6px;font-weight:650;border:1px solid #414d54}
+nav a.hot{background:var(--a);border-color:var(--a);color:#191710}
+nav a.hot:hover{background:#ffe3ba}
+h1,h2,p{margin:0}
+h1{font-size:clamp(25px,2.35vw,40px);line-height:1.28;letter-spacing:-.04em}
+h2{font-size:18px;line-height:1.3}
+.titlebar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0 20px;flex-wrap:wrap}
+.titlebar .tabs{background:#070d12;border:1px solid #263239;padding:4px;gap:3px;border-radius:10px}
+.tabs button{padding:8px 16px;font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(292px,23vw,365px);gap:18px;align-items:start}
+.card{background:#101a21;border:1px solid var(--line);border-radius:13px;overflow:hidden;min-width:0}
+.bar{padding:15px 20px;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.tag{color:var(--b);padding:4px 8px;border:1px solid #31504e;font-size:14px;line-height:1.3;border-radius:5px;background:#15303266}
+.choices{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.choices button{font-size:14px;padding:6px 10px}
+.stage{background:#081016;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;cursor:pointer}
+.stage video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;pointer-events:none}
+.stage.pair{aspect-ratio:128/45}
+.stage.pair video,.stage.half video{aspect-ratio:128/45}
+.stage.half{aspect-ratio:64/45;display:block}
+.stage.half video{width:200%;margin-left:-100%}
+.stage.pair:after{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#0e171d;content:""}
+.labels{position:absolute;inset:0;pointer-events:none;display:grid;grid-template-columns:1fr 1fr}
+.labels div{display:flex;align-items:flex-start;padding:14px}
+.labels span{color:var(--a);background:#091016d6;padding:5px 10px;border-radius:5px;font-size:13px;font-weight:600;letter-spacing:.01em}
+.labels div+div span{color:var(--b)}
+.stage:not(.pair) .labels div:first-child{display:none}
+#note{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:13px;color:#fff7e8;background:#101719dc;padding:5px 12px;border-radius:6px;pointer-events:none;white-space:nowrap}
+.ctrl{padding:16px 22px 17px;border-top:1px solid #283b43}
+.moment{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+#frame{font-size:19px;color:var(--b)}
+#phase{margin-left:auto;font-weight:600;color:#d6e6eb}
+.seek{height:38px;position:relative;margin:1px 0 5px}
+.seek input{position:absolute;inset:0;width:100%;margin:0;appearance:none;cursor:pointer;z-index:3;background:transparent}
+.seek input::-webkit-slider-runnable-track{height:4px;background:transparent}
+.seek input::-moz-range-track{height:4px;background:transparent}
+.seek input::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border:2px solid #07121a;border-radius:50%;background:white;box-shadow:0 0 0 1px #ffffff57;margin-top:-6px}
+.seek input::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:white;border:2px solid #07121a}
+.rail{position:absolute;left:8px;right:8px;height:4px;top:17px;background:#334651;border-radius:4px}
+#fill{position:absolute;left:0;top:0;bottom:0;background:var(--b)}
+.rail i{position:absolute;transform:translateX(-50%);height:13px;top:-5px;width:2px;background:var(--b)}
+.rail i.hit{background:var(--a);transform:translateX(-50%) rotate(45deg);height:10px;top:-3px;width:10px;border:1px solid #211a11}
+.row{justify-content:space-between;flex-wrap:wrap;gap:10px}
+.control{display:flex;align-items:center;gap:6px}
+.control button,.control a{background:#1d2b34;border:1px solid #2a3b45;min-height:35px;color:#dde8ed;border-radius:6px;padding:7px 12px;font-size:14px}
+.control button:hover{background:#28404a}
+.control button[aria-pressed=true]{background:#193733;color:var(--b);border-color:#284e4a}
+.control button.primary{background:#d7ece8;color:#0c1c1c;border-color:#d7ece8;font-weight:750;min-width:92px}
+.control .speed{padding:7px 11px;font-family:var(--mono);font-weight:500}
+.control svg{width:14px;height:14px;vertical-align:-2px;margin-right:3px}
+#events{display:flex;gap:6px;align-items:center;flex-wrap:wrap;border-top:1px solid #24333d;margin-top:15px;padding-top:12px}
+#events button{font-size:13px;font-weight:550;padding:6px 9px;background:#17252d;color:#ccdae1}
+#events button b{padding-left:8px;color:var(--b)}
+#events button.hit b{color:var(--a)}
+#events button:hover{background:#253d47}
+.review{padding:20px 21px;border-top:1px solid var(--line);background:linear-gradient(122deg,#16252c,#101a21)}
+.review p{color:#bcccd4;font-size:15px;line-height:1.65;margin-top:6px}
+.review h2{font-size:21px}
+.review .eyebrow{font-size:13px;font-weight:600;color:var(--b);margin-bottom:6px}
+#view3d{font-size:14px;color:var(--b);padding:6px 11px}.control button.primary{min-width:110px}.control button{line-height:1.44}
+aside .bar{padding:17px 16px 10px}
+aside .bar h2 b{letter-spacing:0;margin-left:6px;color:var(--muted);font-size:14px}
+.search{padding:0 15px 15px}
+#filter{width:100%;color:white;border:1px solid #2a3a46;background:#0c141a;padding:10px 13px;font-size:14px;border-radius:7px}
+#list,#parts{border-top:1px solid var(--line);display:flex;flex-direction:column;max-height:clamp(414px,calc(100vh - 327px),760px);overflow:auto;scrollbar-color:#3a4d59 transparent;overscroll-behavior:contain}
+#list button{display:grid;grid-template-columns:79px auto;gap:11px;align-items:center;text-align:left;padding:12px 15px;border-radius:0;border-bottom:1px solid #23303a;white-space:normal;flex-shrink:0}
+#list button[aria-current=true],#parts button[aria-current=true]{box-shadow:inset 3px 0 var(--b);background:#1a3335}
+#list button[aria-current=true] .code{color:var(--b)}
+#list img{width:79px;aspect-ratio:16/9;object-fit:cover;border:1px solid #32404a;border-radius:4px;background:#0c141a}
+#list .code{display:block;font:12px var(--mono);color:#94acb9;line-height:1.6}
+#list .name{color:#e0e9ec;font-size:15px;font-weight:590;line-height:1.4}
+#list em{color:var(--a);font:500 12px -apple-system,sans-serif;letter-spacing:0;margin-left:9px}
+#list p{padding:25px 15px;color:var(--muted)}
+#comparison video{display:block;width:100%;background:#04090b;aspect-ratio:16/9}
+#parts{max-height:clamp(560px,70vh,850px)}
+#parts button{border-bottom:1px solid var(--line);border-radius:0;display:flex;align-items:center;gap:13px;text-align:left;padding:14px 17px;color:#dbe8ea;white-space:normal}
+#parts b{color:var(--a);font-size:13px}
+#parts small{display:block;font-size:12px;font-weight:450;margin-top:3px}
+.info{justify-content:space-between;gap:6px 24px;padding:19px 2px;color:#98adb9;font-size:13px;flex-wrap:wrap}
+.info a{color:#cedfe6;padding:3px}
+kbd{padding:2px 6px;border-radius:4px;border:1px solid #30424f;color:#cedde2;background:#17232a;margin:0 2px}
+details{border-top:1px solid var(--line);color:#b6c6ce;padding-top:16px;margin-top:6px}
+details summary{cursor:pointer;font-weight:600;color:#e1e7e8}
+details p{max-width:940px;line-height:1.8;font-size:14px;margin:10px 0}
+@media(max-width:1070px){.grid{grid-template-columns:minmax(0,1fr) 275px;gap:12px}.ctrl{padding:13px}.bar{padding:13px}.control button,.control button.speed{padding:7px 10px}.row{gap:9px}.choices button{padding:5px 8px}.review{padding:16px}.review h2{font-size:19px}.labels div{padding:7px}.labels span{font-size:12px;padding:4px 6px}nav{gap:9px}}
+@media(max-width:870px){.grid{grid-template-columns:minmax(0,1fr)}.titlebar{padding:16px 0}nav a{font-size:13px;padding:8px 11px}#list,#parts{max-height:449px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#list button{padding:10px;gap:8px;grid-template-columns:66px auto}#list img{width:66px}.keys{display:none}nav b{display:none}.titlebar h1{font-size:25px}.review p{font-size:14px}}
+@media(max-width:590px){main{width:94vw}.logo svg{width:21px;height:26px}strong.logo{font-size:15px;gap:6px}nav{padding:12px 0;gap:6px}nav a{font-size:12px;padding:8px 7px}.titlebar{gap:8px}h1{font-size:23px!important}.titlebar .tabs{width:100%}.titlebar .tabs button{flex:1;padding:7px 3px;font-size:14px}.bar{gap:9px}#list,#parts{grid-template-columns:1fr}.labels span{font-size:10px;padding:3px 5px}.labels div{padding:4px}.labels b{display:none}.ctrl{padding:12px}.control{gap:5px}.control button,.control button.speed{font-size:13px;padding:6px 10px}.control .primary{min-width:82px!important}.row{justify-content:center}.review h2{font-size:18px}.review p{font-size:14px}.review{padding:15px}.choices{gap:2px}#note{font-size:10px;bottom:3px}.stage.pair{aspect-ratio:32/45;display:block}.stage.pair video{display:none}.stage.pair:after{display:none}.stage.pair .labels{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.stage.pair canvas{display:block}.heroName{font-size:17px}}
+canvas{display:none;width:100%;height:auto}
+@media(max-width:590px){.stage.pair canvas{display:block}.stage.pair video{display:block;position:absolute;inset:0;width:2px;height:2px;opacity:.001}}
+#segment{position:absolute;top:-5px;bottom:-5px;border-radius:3px;border:1px solid #89f8d196;box-shadow:inset 0 0 0 6px #72f4cb1c}
+#events #focus{color:var(--b);border:1px solid #305051}#events #focus[aria-pressed=true]{color:#081c1a;background:var(--b)}
+#framesLink{font-weight:550;color:var(--a);font-size:13px;margin-left:auto;padding:6px 4px}
+#input{font-variant-numeric:tabular-nums}
+@media(max-width:374px){.control button,.control button.speed{padding:6px 7px}#view3d{font-size:12px;padding:7px}#events #framesLink{margin-left:0}.control button.primary{min-width:98px!important}}
+@media(max-width:340px){.control{gap:3px}.control button,.control button.speed{font-size:12px;padding:6px}nav a{font-size:11px;padding:7px}.logo svg{width:18px}}
+#footLinks,.takeLinks{display:flex;align-items:center;gap:8px 19px;flex-wrap:wrap}
+.takeLinks{margin-top:15px}
+.takeLinks a,.takeLinks button,#original{padding:3px 0;font-size:14px;color:var(--b);font-weight:610}
+.takeLinks a:hover,.takeLinks button:hover,#original:hover{text-decoration:underline}
+#clipFilm{color:var(--a)}
+#original{color:var(--a);white-space:normal}
+#parts button{flex-shrink:0}
+#parts button[aria-current=true]{color:var(--b)}
+@media(max-width:870px){#parts{grid-template-columns:1fr 1fr}#parts button{align-items:flex-start;padding:13px 11px;gap:9px}}
+@media(max-width:590px){nav a[href^="Cinder_Motion"]{display:none}#parts{grid-template-columns:1fr}#parts button{padding:11px 15px}#parts b{min-width:42px}.takeLinks{gap:6px 14px}.takeLinks a,.takeLinks button,#original{font-size:13px}#list,#parts{max-height:55vh}#comparison .review{padding:15px}.review h2{font-size:18px}}
+@media(max-width:400px){nav b{display:none}nav{gap:6px}nav a{padding:7px}}
+</style>
+<main>
+<nav>
+<strong class="logo"><svg viewBox="0 0 36 44" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M18 2 25 14 18 36 11 14Z M18 2V42M4 10 10 29 18 37 26 29 32 10 18 25Z M9 38H27"/></svg>CINDER</strong>
+<b>V2.9.10</b>
+<span class="spacer"></span><a href="index.html" id="backHome">모션 목록</a><a href="Cinder_Motion.html#single">3D 뷰어 ↗</a><a class="hot" href="Cinder_v2_9_10_Hunt.html">게임 시작 ↗</a>
+</nav>
+<div class="titlebar"><h1>대검 타격 전후 비교</h1>
+<div class="tabs" role="group" aria-label="검토 화면">
+<button data-tab="lab" aria-pressed="true">스킬별 비교</button><button data-tab="movie">전투 비교</button><button data-tab="play">실시간 플레이</button></div></div>
+<div class="grid" id="lab">
+<section class="card">
+<div class="bar">
+<div class="flags"><b class="tag" id="code">G05</b><h2 class="heroName" id="title">단발 모아찍기</h2></div>
+<div class="choices" id="modes"><button id="pair">전후 비교</button><button id="edge">검만 비교</button><button id="solo">현재 동작</button></div>
+</div>
+<div class="stage pair" id="stage" role="button" aria-label="재생 또는 일시정지" tabindex="0">
+<video id="pose" playsinline muted preload="auto"></video><canvas id="stack" width="1024" height="1440"></canvas>
+<div class="labels"><div><span>수정 전　<b>V2.9.9</b></span></div><div><span>현재　<b>V2.9.10</b></span></div></div>
+<span id="note" hidden></span>
+</div>
+<div class="ctrl">
+<div class="moment"><b id="frame">F000</b><b class="soft" id="end"></b><span id="phase"></span></div>
+<div class="seek"><div class="rail"><div id="fill"></div><span id="segment" hidden></span><div id="marks"></div></div><input id="range" type="range" step="1" min="0" max="190" value="0" aria-label="프레임 선택"></div>
+<div class="row">
+<div class="control"><button id="play" class="primary">재생</button><button id="left" title="한 프레임 전" aria-label="한 프레임 전">−1F</button><button id="right" title="한 프레임 뒤" aria-label="한 프레임 뒤">+1F</button><button id="loop" aria-pressed="true">반복</button></div>
+<div class="control" aria-label="재생 속도"><button class="speed" data-rate=".25">0.25×</button><button class="speed" data-rate=".5">0.5×</button><button class="speed" data-rate="1" aria-pressed="true">1×</button><a id="view3d" class="link" href="Cinder_Motion.html#single">3D로 보기 ↗</a></div>
+</div>
+<div id="events"></div>
+</div>
+<div class="review"><div class="eyebrow" id="input"></div><h2 id="line"></h2><p id="desc"></p><div class="takeLinks"><button id="clipFilm" hidden>전투 영상에서 보기 ▶</button><a id="clip3d">원본과 3D ↗</a><a id="getPair" download>전후 비교 MP4 ↓</a></div></div>
+</section>
+<aside class="card">
+<div class="bar"><h2>스킬 <b id="count">43</b></h2><div class="choices"><button id="all" aria-pressed="true">전체</button><button id="changed" aria-pressed="false">변경 13</button></div></div>
+<div class="search"><input id="filter" type="search" placeholder="번호 또는 동작 검색" aria-label="모션 검색"></div>
+<div id="list"></div>
+</aside>
+</div>
+<div class="grid" id="comparison" hidden>
+<section class="card">
+<video id="film" controls playsinline preload="metadata" poster="review/cover.jpg"></video>
+<div class="review"><div class="eyebrow" id="kind"></div><h2 id="scene"></h2><p id="reading"></p><div class="takeLinks"><a id="original" rel="noopener" target="_blank">원본 저장 · 1080p 60fps ↓</a><button id="clipHere" hidden>이 동작 비교 ↗</button></div></div>
+</section>
+<aside class="card"><div class="bar"><h2>구간 선택</h2><a id="source">영상 열기 ↗</a></div><div id="parts"></div></aside>
+</div>
+<div class="info"><span class="keys"><kbd>Space</kbd> 재생 · 정지　<kbd>←</kbd> <kbd>→</kbd> 한 프레임　<kbd>Shift</kbd> + 방향키 열 프레임</span><div id="footLinks"><a href="comparison.html">구르기와 도약 비교</a><a href="Motion_Review_43.csv" download>43개 동작 측정표 ↓</a></div></div>
+<details><summary>비교 조건과 게임 조작</summary>
+<p>게임을 시작하고 <kbd>G</kbd>를 눌러 근접 실전에 들어가세요. <kbd>4</kbd>를 세 번째 빛까지 모았다 놓으면 단발 모아찍기, <kbd>1</kbd>은 짧게 누르면 기본 베기, 끝까지 모으면 자동 3연타입니다. 검을 뽑은 뒤 <kbd>2</kbd>를 새로 누르면 회전베기로 이어집니다.</p>
+<p>두 버전에 같은 60Hz 입력을 넣고 게임에서 계산한 자세를 같은 각도로 재생합니다. 주인공의 몸, 손잡이, 검 끝 중 한 곳이라도 같은 프레임에서 0.5mm 넘게 달라진 13개 구간을 나란히 놓았습니다. 한 기술을 나눠 담은 구간이 포함됩니다. 나머지 30개는 현재 동작만 보여 줍니다. G06은 양쪽 모두 단발 모아찍기 F107부터 잘라 명중 전을 포함했습니다.</p>
+<p>스킬 화면의 다이아몬드는 명중, 짧은 선은 현재 버전의 지면 고정과 뽑기입니다. 처음 재생하면 준비 자세부터 시작하고, 프레임을 직접 선택하면 그 위치에서 이어집니다. 「타격만 반복」은 현재 위치에서 가장 가까운 타격 전후를 반복합니다. 해당 동작의 첫 프레임을 F000으로 셉니다. 3D 뷰어에서는 지금 보는 프레임으로 들어가 시점을 돌릴 수 있습니다.</p>
+<p>전투 비교는 근접 실전과 연습에서 녹화한 같은 입력의 장면입니다. 느린 구간에서는 조작 표시를 감추고 현재 버전의 게임 소리를 장면 속도에 맞췄습니다. 실시간 플레이는 게임음과 화면을 원래 속도로 담은 7개의 별도 시연입니다. G08에서 검이 보이는 비율은 렌더링 깊이로 추정한 수치이며 거리와 각도에 따라 달라집니다.</p>
+</details>
+</main>
+<script>
+const data=[{"name":"3연속 모아찍기","section":"풀차징 · 1과 4","input":"풀차징 후 한 번 놓기","key":"G01","id":"triple","frames":335,"phases":[[0,"뒤로 빼기"],[24,"1단계"],[51,"2단계"],[80,"풀차징"],[83,"들어 올리기"],[106,"내려찍기"],[114,"1타 명중"],[119,"지면 고정"],[139,"힘주기"],[144,"검 뽑기"],[153,"두 번째 준비"],[165,"들어 올리기"],[175,"내려찍기"],[180,"2타 명중"],[185,"지면 고정"],[208,"힘주기"],[213,"검 뽑기"],[222,"세 번째 준비"],[237,"다시 들기"],[249,"내려찍기"],[256,"3타 명중"],[261,"지면 고정"],[297,"힘주기"],[318,"검 뽑기"],[327,"복귀"]],"track":"triple","from":0,"old":{"4":[114,180,256],"43":[119,185,261],"44":[144,213,318]},"new":{"4":[114,180,256],"43":[119,185,261],"44":[144,213,318]},"pair":false,"blade":false,"first":0,"last":0,"peak":114,"bind":"1"},{"name":"1타 · 첫 내려찍기","section":"풀차징 · 1과 4","input":"풀차징 · 첫 타격","key":"G02","id":"strike1","frames":153,"phases":[[0,"뒤로 빼기"],[24,"1단계"],[51,"2단계"],[80,"풀차징"],[83,"들어 올리기"],[106,"내려찍기"],[114,"1타 명중"],[119,"지면 고정"],[139,"힘주기"],[144,"검 뽑기"]],"track":"triple","from":0,"old":{"4":[114],"43":[119],"44":[144]},"new":{"4":[114],"43":[119],"44":[144]},"pair":false,"blade":false,"first":0,"last":0,"peak":114,"bind":"1"},{"name":"2타 · 다시 올려찍기","section":"풀차징 · 1과 4","input":"1타에서 자동 연결","key":"G03","id":"strike2","frames":78,"phases":[[0,"검 뽑기"],[9,"두 번째 준비"],[21,"들어 올리기"],[31,"내려찍기"],[36,"2타 명중"],[41,"지면 고정"],[64,"힘주기"],[69,"검 뽑기"]],"track":"triple","from":144,"old":{"4":[36],"43":[41],"44":[0,69]},"new":{"4":[36],"43":[41],"44":[0,69]},"pair":false,"blade":false,"first":0,"last":0,"peak":36,"bind":"1"},{"name":"3타 · 마지막 내려찍기","section":"풀차징 · 1과 4","input":"2타에서 자동 연결","key":"G04","id":"strike3","frames":122,"phases":[[0,"검 뽑기"],[9,"세 번째 준비"],[24,"다시 들기"],[36,"내려찍기"],[43,"3타 명중"],[48,"지면 고정"],[84,"힘주기"],[105,"검 뽑기"],[114,"복귀"]],"track":"triple","from":213,"old":{"4":[43],"43":[48],"44":[0,105]},"new":{"4":[43],"43":[48],"44":[0,105]},"pair":false,"blade":false,"first":0,"last":0,"peak":43,"bind":"1"},{"name":"단발 모아찍기","section":"풀차징 · 1과 4","input":"풀차징 후 놓기","key":"G05","id":"single","frames":191,"phases":[[0,"뒤로 빼기"],[24,"1단계"],[51,"2단계"],[80,"풀차징"],[83,"들어 올리기"],[106,"내려찍기"],[114,"명중"],[123,"지면 고정"],[128,"무게 싣기"],[152,"힘주기"],[173,"검 뽑기"],[182,"복귀"]],"track":"single","from":0,"old":{"4":[114],"43":[137],"44":[173]},"new":{"4":[114],"43":[123],"44":[173]},"pair":true,"blade":true,"first":115,"last":190,"peak":125,"bind":"4"},{"name":"지면 고정과 회수","section":"풀차징 · 1과 4","input":"단발 모아찍기 후반","key":"G06","id":"pull","frames":84,"phases":[[0,"내려찍기"],[7,"명중"],[16,"지면 고정"],[21,"무게 싣기"],[45,"힘주기"],[66,"검 뽑기"],[75,"복귀"]],"track":"single","from":107,"old":{"4":[7],"43":[30],"44":[66]},"new":{"4":[7],"43":[16],"44":[66]},"pair":true,"blade":false,"first":8,"last":83,"peak":18,"bind":"4"},{"name":"회전 가로베기","section":"가로베기 · 2","input":"단발 회수 직후 2","key":"G07","id":"spin","frames":91,"phases":[[0,"몸 틀기"],[19,"회전"],[32,"명중"],[39,"회전 이어가기"],[53,"감속"],[79,"복귀"]],"track":"single","from":191,"old":{"4":[32],"43":[],"44":[]},"new":{"4":[32],"43":[],"44":[]},"pair":true,"blade":true,"first":0,"last":51,"peak":39,"bind":"2"},{"name":"3연타 후 회전베기","section":"가로베기 · 2","input":"3타 회수 직후 2","key":"G08","id":"spin3","frames":93,"phases":[[0,"몸 틀기"],[19,"회전"],[33,"명중"],[53,"감속"],[79,"복귀"]],"track":"triple","from":335,"old":{"4":[33],"43":[],"44":[]},"new":{"4":[33],"43":[],"44":[]},"pair":true,"blade":true,"first":34,"last":52,"peak":40,"bind":"2"},{"name":"기본 가로베기","section":"가로베기 · 2","input":"2 짧게","key":"G09","id":"side","frames":82,"phases":[[0,"준비"],[18,"가로베기"],[26,"명중"],[32,"밀어 베기"],[42,"회수"],[72,"복귀"]],"track":"side","from":0,"old":{"4":[26],"43":[],"44":[]},"new":{"4":[26],"43":[],"44":[]},"pair":true,"blade":true,"first":27,"last":44,"peak":32,"bind":"2"},{"name":"단발에서 회전까지","section":"가로베기 · 2","input":"4 풀차징 후 회수하고 2","key":"G10","id":"combo","frames":282,"phases":[[0,"뒤로 빼기"],[24,"1단계"],[51,"2단계"],[80,"풀차징"],[83,"들어 올리기"],[106,"내려찍기"],[114,"명중"],[123,"지면 고정"],[128,"무게 싣기"],[152,"힘주기"],[173,"검 뽑기"],[182,"복귀"],[191,"몸 틀기"],[210,"회전"],[223,"명중"],[230,"회전 이어가기"],[244,"감속"],[270,"복귀"]],"track":"single","from":0,"old":{"4":[114,223],"43":[137],"44":[173]},"new":{"4":[114,223],"43":[123],"44":[173]},"pair":true,"blade":false,"first":115,"last":242,"peak":125,"bind":"4→2"},{"name":"기본 내려베기","section":"세로베기 · 모아 연계","input":"1 짧게","key":"G11","id":"tap","frames":106,"phases":[[0,"뒤로 빼기"],[2,"들기"],[19,"내려베기"],[31,"명중"],[38,"지면 고정"],[56,"힘주기"],[74,"검 뽑기"],[83,"복귀"]],"track":"tap","from":0,"old":{"4":[31],"43":[57],"44":[87]},"new":{"4":[31],"43":[38],"44":[74]},"pair":true,"blade":true,"first":32,"last":105,"peak":105,"bind":"1"},{"name":"1단계 모아베기","section":"세로베기 · 모아 연계","input":"첫 번째 빛에 놓기","key":"G12","id":"low","frames":125,"phases":[[0,"준비"],[24,"1단계"],[32,"들기"],[49,"내려베기"],[61,"명중"],[68,"지면 고정"],[87,"힘주기"],[106,"검 뽑기"],[115,"복귀"]],"track":"low","from":0,"old":{"4":[61],"43":[74],"44":[106]},"new":{"4":[61],"43":[68],"44":[106]},"pair":true,"blade":false,"first":62,"last":124,"peak":68,"bind":"1"},{"name":"2단계 모아베기","section":"세로베기 · 모아 연계","input":"두 번째 빛에 놓기","key":"G13","id":"mid","frames":142,"phases":[[0,"준비"],[24,"1단계"],[51,"2단계"],[64,"들기"],[81,"내려베기"],[95,"명중"],[117,"회수"],[131,"복귀"]],"track":"mid","from":6,"old":{"4":[95],"43":[],"44":[]},"new":{"4":[95],"43":[],"44":[]},"pair":false,"blade":false,"first":0,"last":0,"peak":95,"bind":"1"},{"name":"강 모아베기","section":"세로베기 · 모아 연계","input":"태클 직후 1 모으기","key":"G14","id":"strong","frames":153,"phases":[[0,"모으기"],[24,"1단계"],[51,"2단계"],[61,"들기"],[82,"내려베기"],[97,"명중"],[117,"회수"],[144,"복귀"]],"track":"tackle","from":124,"old":{"4":[97],"43":[],"44":[]},"new":{"4":[97],"43":[],"44":[]},"pair":false,"blade":false,"first":0,"last":0,"peak":97,"bind":"1"},{"name":"참 모아베기","section":"세로베기 · 모아 연계","input":"세 번째 1을 2단계에 놓기","key":"G15","id":"true","frames":192,"phases":[[0,"마지막 모으기"],[54,"첫 베기"],[66,"첫 명중"],[88,"다시 들기"],[99,"내려베기"],[118,"마지막 명중"],[128,"지면 고정"],[153,"힘주기"],[174,"검 뽑기"],[183,"복귀"]],"track":"chain","from":190,"old":{"4":[66,118],"43":[138],"44":[174]},"new":{"4":[66,118],"43":[128],"44":[174]},"pair":true,"blade":true,"first":67,"last":191,"peak":128,"bind":"1×3"},{"name":"수동 모아베기 연계","section":"세로베기 · 모아 연계","input":"1을 세 번 따로 모으기","key":"G16","id":"chain","frames":376,"phases":[[0,"모으기"],[55,"모아베기"],[86,"명중"],[103,"다시 모으기"],[129,"강 모아베기"],[165,"명중"],[184,"마지막 모으기"],[238,"첫 베기"],[250,"첫 명중"],[272,"다시 들기"],[283,"내려베기"],[302,"마지막 명중"],[312,"지면 고정"],[337,"힘주기"],[358,"검 뽑기"],[367,"복귀"]],"track":"chain","from":6,"old":{"4":[86,165,250,302],"43":[322],"44":[358]},"new":{"4":[86,165,250,302],"43":[312],"44":[358]},"pair":true,"blade":false,"first":251,"last":375,"peak":312,"bind":"1×3"},{"name":"기본 올려베기","section":"상쇄 · 추격 · 가드","input":"상쇄 없이 3 짧게","key":"G17","id":"lift","frames":95,"phases":[[0,"자세 잡기"],[7,"올려베기"],[21,"명중"],[43,"후속 자세"],[68,"회수"],[86,"복귀"]],"track":"empty","from":0,"old":{"4":[21],"43":[],"44":[]},"new":{"4":[21],"43":[],"44":[]},"pair":false,"blade":false,"first":0,"last":0,"peak":21,"bind":"3"},{"name":"돌진 상쇄","section":"상쇄 · 추격 · 가드","input":"돌진에 맞춰 3","key":"G18","id":"counter","frames":68,"phases":[[0,"준비"],[6,"버티기"],[13,"올려베기"],[24,"상쇄 성공"],[43,"후속 자세"]],"track":"counter","from":59,"old":{"4":[24],"43":[],"44":[]},"new":{"4":[24],"43":[],"44":[]},"pair":false,"blade":false,"first":0,"last":0,"peak":24,"bind":"3"},{"name":"앞발 상쇄","section":"상쇄 · 추격 · 가드","input":"앞발 공격에 맞춰 3","key":"G19","id":"paw","frames":72,"phases":[[0,"준비"],[6,"버티기"],[13,"올려베기"],[21,"상쇄 성공"],[40,"후속 자세"]],"track":"foreleg","from":71,"old":{"4":[21],"43":[],"44":[]},"new":{"4":[21],"43":[],"44":[]},"pair":false,"blade":false,"first":0,"last":0,"peak":21,"bind":"3"},{"name":"추격 베기","section":"상쇄 · 추격 · 가드","input":"상쇄 성공 후 2","key":"G20","id":"pursuit","frames":96,"phases":[[0,"추격"],[21,"도약"],[33,"명중"],[53,"회수"],[86,"복귀"]],"track":"counter","from":127,"old":{"4":[33],"43":[],"44":[]},"new":{"4":[33],"43":[],"44":[]},"pair":false,"blade":false,"first":0,"last":0,"peak":33,"bind":"3→2"},{"name":"상쇄에서 추격까지","section":"상쇄 · 추격 · 가드","input":"돌진 상쇄 후 2","key":"G21","id":"counterPair","frames":164,"phases":[[0,"준비"],[6,"버티기"],[13,"올려베기"],[24,"상쇄 성공"],[68,"추격"],[89,"도약"],[101,"명중"],[121,"회수"],[154,"복귀"]],"track":"counter","from":59,"old":{"4":[24,101],"43":[],"44":[]},"new":{"4":[24,101],"43":[],"44":[]},"pair":false,"blade":false,"first":0,"last":0,"peak":24,"bind":"3→2"},{"name":"가드","section":"상쇄 · 추격 · 가드","input":"R 유지 후 놓기","key":"G22","id":"block","frames":131,"phases":[[0,"방어 자세"],[20,"유지"],[123,"해제"]],"track":"block","from":0,"old":{"4":[],"43":[],"44":[]},"new":{"4":[],"43":[],"44":[]},"pair":false,"blade":false,"first":0,"last":0,"peak":54,"bind":"R"},{"name":"힘겨루기","section":"상쇄 · 추격 · 가드","input":"R로 가드 후 1 세 번","key":"G23","id":"clash","frames":97,"phases":[[0,"준비"],[5,"가드"],[14,"맞붙기"],[17,"첫 입력"],[26,"두 번째 입력"],[35,"세 번째 입력"],[65,"밀어내기"],[75,"올려베기"]],"track":"clash","from":64,"old":{"4":[65],"43":[],"44":[]},"new":{"4":[65],"43":[],"44":[]},"pair":false,"blade":false,"first":0,"last":0,"peak":65,"bind":"R→1"},{"name":"힘겨루기 후 추격","section":"상쇄 · 추격 · 가드","input":"힘겨루기 성공 후 2","key":"G24","id":"clashFollow","frames":93,"phases":[[0,"추격"],[21,"도약"],[32,"명중"],[53,"회수"],[86,"복귀"]],"track":"clash","from":161,"old":{"4":[32],"43":[],"44":[]},"new":{"4":[32],"43":[],"44":[]},"pair":false,"blade":false,"first":0,"last":0,"peak":32,"bind":"2"},{"name":"집중 끌어베기","section":"집중 · 특수 동작","input":"상처 가까이에서 E","key":"G25","id":"focus","frames":194,"phases":[[0,"준비"],[4,"진입"],[30,"첫 명중"],[51,"끌기 1"],[69,"끌기 2"],[86,"끌기 3"],[98,"마무리"],[108,"마지막 명중"],[147,"회수"],[184,"복귀"]],"track":"focus","from":66,"old":{"4":[30,51,69,86,108],"43":[],"44":[]},"new":{"4":[30,51,69,86,108],"43":[],"44":[]},"pair":false,"blade":false,"first":0,"last":0,"peak":30,"bind":"E"},{"name":"집중 가로베기","section":"집중 · 특수 동작","input":"상처가 없을 때 E","key":"G26","id":"plain","frames":85,"phases":[[0,"준비"],[18,"가로베기"],[27,"명중"],[42,"회수"],[74,"복귀"]],"track":"plain","from":0,"old":{"4":[27],"43":[],"44":[]},"new":{"4":[27],"43":[],"44":[]},"pair":true,"blade":false,"first":28,"last":45,"peak":33,"bind":"E"},{"name":"어깨 태클","section":"집중 · 특수 동작","input":"1을 모으다가 Space","key":"G27","id":"tackle","frames":81,"phases":[[0,"모으기"],[24,"1단계"],[45,"태클"],[59,"명중"],[65,"버티기"]],"track":"tackle","from":43,"old":{"4":[59],"43":[],"44":[]},"new":{"4":[59],"43":[],"44":[]},"pair":false,"blade":false,"first":0,"last":0,"peak":59,"bind":"Space"},{"name":"도약 내려베기","section":"집중 · 특수 동작","input":"탑승 중 1","key":"G28","id":"jump","frames":82,"phases":[[0,"도약"],[22,"내려베기"],[43,"명중"],[65,"착지"]],"track":"jump","from":70,"old":{"4":[43],"43":[],"44":[]},"new":{"4":[43],"43":[],"44":[]},"pair":false,"blade":false,"first":0,"last":0,"peak":43,"bind":"1"},{"name":"납도와 발도","section":"집중 · 특수 동작","input":"X로 납도 후 X로 발도","key":"G29","id":"sheathe","frames":127,"phases":[[0,"납도"],[24,"대기"],[65,"발도"],[87,"복귀"]],"track":"sheath","from":0,"old":{"4":[],"43":[],"44":[]},"new":{"4":[],"43":[],"44":[]},"pair":false,"blade":false,"first":0,"last":0,"peak":70,"bind":"X"},{"name":"가드로 받아내기","section":"가드 · 회피 · 피격","input":"돌진이 닿을 때까지 R 유지","key":"G30","id":"impactGuard","frames":105,"phases":[[0,"가드 유지"],[32,"충돌 직전"],[40,"방어 성공"],[56,"자세 유지"],[90,"가드 해제"]],"track":"guard","from":94,"old":{"4":[],"43":[],"44":[]},"new":{"4":[],"43":[],"44":[]},"pair":false,"blade":false,"first":0,"last":0,"peak":40,"bind":"R"},{"name":"구르기","section":"가드 · 회피 · 피격","input":"서 있는 상태에서 Space","key":"G31","id":"roll","frames":61,"phases":[[0,"자세 낮추기"],[8,"몸 말기"],[21,"회전"],[34,"다시 딛기"],[44,"복귀"]],"track":"roll","from":0,"old":{"4":[],"43":[],"44":[]},"new":{"4":[],"43":[],"44":[]},"pair":false,"blade":false,"first":0,"last":0,"peak":21,"bind":"Space"},{"name":"피격과 자세 회복","section":"가드 · 회피 · 피격","input":"가드를 풀고 돌진에 맞은 경우","key":"G32","id":"stagger","frames":71,"phases":[[0,"가드 해제"],[11,"피격"],[24,"밀려남"],[38,"자세 회복"],[60,"복귀"]],"track":"block","from":123,"old":{"4":[],"43":[],"44":[]},"new":{"4":[],"43":[],"44":[]},"pair":false,"blade":false,"first":0,"last":0,"peak":23,"bind":"R"},{"name":"납도","section":"납도 · 발도","input":"대검을 들고 X","key":"G33","id":"sheatheOnly","frames":45,"phases":[[0,"납도 전환"],[13,"등으로 이동"],[24,"등에 고정"]],"track":"sheath","from":0,"old":{"4":[],"43":[],"44":[]},"new":{"4":[],"43":[],"44":[]},"pair":false,"blade":false,"first":0,"last":0,"peak":13,"bind":"X"},{"name":"발도","section":"납도 · 발도","input":"검을 등에 멘 상태에서 X","key":"G34","id":"drawOnly","frames":71,"phases":[[0,"등에 고정"],[9,"발도"],[20,"앞으로 당기기"],[31,"전투 자세"]],"track":"sheath","from":56,"old":{"4":[],"43":[],"44":[]},"new":{"4":[],"43":[],"44":[]},"pair":false,"blade":false,"first":0,"last":0,"peak":17,"bind":"X"},{"name":"앞발 상쇄 후 추격","section":"연계 동작 분리","input":"앞발 상쇄 후 2","key":"G35","id":"pawFollow","frames":98,"phases":[[0,"추격 시작"],[19,"도약"],[33,"명중"],[54,"회수"],[86,"복귀"]],"track":"foreleg","from":143,"old":{"4":[33],"43":[],"44":[]},"new":{"4":[33],"43":[],"44":[]},"pair":false,"blade":false,"first":0,"last":0,"peak":33,"bind":"2"},{"name":"연계 첫 모아베기","section":"연계 동작 분리","input":"수동 연계의 첫 번째 1","key":"G36","id":"chainOpening","frames":103,"phases":[[0,"모으기"],[24,"1단계"],[51,"2단계"],[55,"들기"],[74,"내려베기"],[86,"명중"],[95,"다음 동작 준비"]],"track":"chain","from":6,"old":{"4":[86],"43":[],"44":[]},"new":{"4":[86],"43":[],"44":[]},"pair":false,"blade":false,"first":0,"last":0,"peak":86,"bind":"1"},{"name":"연계 강 모아베기","section":"연계 동작 분리","input":"첫 모아베기 직후 1","key":"G37","id":"chainStrong","frames":81,"phases":[[0,"다시 모으기"],[24,"1단계"],[26,"들기"],[50,"내려베기"],[62,"명중"],[72,"다음 동작 준비"]],"track":"chain","from":109,"old":{"4":[62],"43":[],"44":[]},"new":{"4":[62],"43":[],"44":[]},"pair":false,"blade":false,"first":0,"last":0,"peak":62,"bind":"1"},{"name":"참 모아베기 · 첫 타","section":"연계 동작 분리","input":"참 모아베기의 가벼운 첫 베기","key":"G38","id":"finishOpening","frames":88,"phases":[[0,"마지막 모으기"],[24,"1단계"],[51,"2단계"],[54,"첫 베기"],[66,"첫 명중"],[78,"몸 돌리기"]],"track":"chain","from":190,"old":{"4":[66],"43":[],"44":[]},"new":{"4":[66],"43":[],"44":[]},"pair":true,"blade":false,"first":67,"last":79,"peak":69,"bind":"1"},{"name":"참 모아베기 · 마지막 타","section":"연계 동작 분리","input":"첫 타 뒤 자동으로 연결","key":"G39","id":"finishEnd","frames":112,"phases":[[0,"몸 돌리기"],[8,"다시 들기"],[19,"내려베기"],[38,"마지막 명중"],[48,"지면 고정"],[73,"힘주기"],[94,"검 뽑기"],[103,"복귀"]],"track":"chain","from":270,"old":{"4":[38],"43":[58],"44":[94]},"new":{"4":[38],"43":[48],"44":[94]},"pair":true,"blade":false,"first":39,"last":111,"peak":48,"bind":"1"},{"name":"집중 베기 · 진입","section":"연계 동작 분리","input":"상처에 접근해 E","key":"G40","id":"focusFirst","frames":51,"phases":[[0,"준비"],[4,"진입"],[20,"접근"],[30,"첫 명중"],[43,"걸기"]],"track":"focus","from":66,"old":{"4":[30],"43":[],"44":[]},"new":{"4":[30],"43":[],"44":[]},"pair":false,"blade":false,"first":0,"last":0,"peak":30,"bind":"E"},{"name":"집중 베기 · 연속 끌기","section":"연계 동작 분리","input":"상처를 따라 세 번 끌기","key":"G41","id":"focusDrag","frames":55,"phases":[[0,"걸기"],[8,"끌기 1"],[26,"끌기 2"],[43,"끌기 3"],[51,"마무리 준비"]],"track":"focus","from":109,"old":{"4":[8,26,43],"43":[],"44":[]},"new":{"4":[8,26,43],"43":[],"44":[]},"pair":false,"blade":false,"first":0,"last":0,"peak":8,"bind":"E"},{"name":"집중 베기 · 마무리","section":"연계 동작 분리","input":"끌어베기 후 마지막 일격","key":"G42","id":"focusEnd","frames":105,"phases":[[0,"준비"],[9,"마무리 베기"],[19,"마지막 명중"],[58,"회수"],[95,"복귀"]],"track":"focus","from":155,"old":{"4":[19],"43":[],"44":[]},"new":{"4":[19],"43":[],"44":[]},"pair":false,"blade":false,"first":0,"last":0,"peak":19,"bind":"E"},{"name":"힘겨루기 · 밀어내기","section":"연계 동작 분리","input":"힘겨루기 승리 직후","key":"G43","id":"clashPush","frames":57,"phases":[[0,"밀어 버티기"],[16,"무게 이동"],[25,"밀어내기"],[35,"올려베기"],[49,"추격 준비"]],"track":"clash","from":104,"old":{"4":[25],"43":[],"44":[]},"new":{"4":[25],"43":[],"44":[]},"pair":false,"blade":false,"first":0,"last":0,"peak":25,"bind":"R→1"}], chapters=[{"k":"single","lo":0,"hi":282,"title":"단발 모아찍기  /  회전베기","before":true,"speed":1,"mode":"live","hit":null,"offset":0,"code":"G10","start":0,"end":282,"label":"수정 전  단발 모아찍기  /  회전베기"},{"k":"single","lo":0,"hi":282,"title":"단발 모아찍기  /  회전베기","before":false,"speed":1,"mode":"live","hit":null,"offset":0,"code":"G10","start":282,"end":564,"label":"수정 후  단발 모아찍기  /  회전베기"},{"code":"G05","k":"single","lo":87,"hi":154,"hit":114,"speed":4,"box":[955,0.518,0.53],"offset":0,"title":"단발 모아찍기","key":"4 풀차징","l":"명중부터 지면까지 23프레임","r":"명중부터 지면까지 9프레임","main":"검이 걸린 다음, 한 번에 지면까지","note":"5프레임 동안 눌린 뒤 4프레임에 내려갑니다. 보스는 턱부터 꺾이고 어깨가 뒤따릅니다.","ticks":[137,123],"mode":"game","start":564,"end":832,"label":"G05  단발 모아찍기"},{"code":"G05","k":"single","lo":97,"hi":190,"hit":114,"speed":3,"box":[572,0.557,0.49],"offset":0,"title":"검이 박힌 뒤의 자세","key":"4 풀차징","l":"F137  지면 고정","r":"F123  지면 고정","main":"검 끝은 박힌 채, 무릎과 손목이 더 내려갑니다","note":"두 버전 모두 F173에 검을 뽑고 F182에 다시 움직일 수 있습니다.","ticks":[137,123],"mode":"rig","start":832,"end":1111,"label":"G05  검이 박힌 뒤의 자세"},{"code":"G11","k":"tap","lo":10,"hi":74,"hit":31,"speed":4,"box":[965,0.505,0.52],"offset":0,"title":"기본 내려베기","key":"1 짧게","l":"명중부터 지면까지 26프레임","r":"명중부터 지면까지 7프레임","main":"짧게 눌렀을 때는 빠르게 찍고 회수합니다","note":"공중에서 늘어지던 구간을 줄였습니다. 검이 박힌 뒤에는 뽑는 동작을 마쳐야 합니다.","ticks":[57,38],"mode":"game","start":1111,"end":1367,"label":"G11  기본 내려베기"},{"code":"G12","k":"low","lo":40,"hi":92,"hit":61,"speed":4,"box":[962,0.503,0.521],"offset":0,"title":"1단계 모아베기","key":"1  첫 번째 빛","l":"명중부터 지면까지 13프레임","r":"명중부터 지면까지 7프레임","main":"짧은 모으기에도 칼끝이 끝까지 떨어집니다","note":"처음 맞는 시점은 F061, 피해량은 169로 같습니다.","ticks":[74,68],"mode":"game","start":1367,"end":1575,"label":"G12  1단계 모아베기"},{"k":"side","lo":0,"hi":82,"title":"기본 가로베기","before":false,"speed":1,"mode":"live","hit":null,"offset":0,"code":"G09","start":1575,"end":1657,"label":"수정 후  기본 가로베기"},{"code":"G09","k":"side","lo":9,"hi":54,"hit":26,"speed":4,"box":[876,0.505,0.579],"offset":0,"title":"기본 가로베기","key":"2 짧게","l":"명중 직후 10.7도 되돌아감","r":"베던 방향으로 15.9도 진행","main":"저항을 받으면서도 같은 방향으로 벱니다","note":"명중 뒤 6프레임 동안의 수평 회전각입니다. 보스의 턱이 먼저 옆으로 밀립니다.","ticks":[32,32],"mode":"game","start":1657,"end":1837,"label":"G09  기본 가로베기"},{"code":"G09","k":"side","lo":15,"hi":45,"hit":26,"speed":6,"box":[614,0.5,0.5],"offset":0,"title":"가로베기의 궤적","key":"2 짧게","l":"F026–032  검이 반대로 튐","r":"F026–032  같은 방향으로 통과","main":"검만 남기면 방향이 바뀌던 순간이 보입니다","note":"두 검을 같은 시점에서 재생합니다. 금빛 부채꼴은 칼끝이 지나온 경로입니다.","ticks":[32,32],"mode":"edge","start":1837,"end":2017,"label":"G09  가로베기의 궤적"},{"code":"G07","k":"single","lo":205,"hi":256,"hit":223,"speed":4,"box":[895,0.5,0.548],"offset":191,"title":"회수 후 회전베기","key":"4 회수 후 2","l":"접촉 직후 수평 회전 정지","r":"7프레임 동안 17.3도 회전","main":"칼이 걸려도 몸을 따라 원을 그립니다","note":"쓰러진 보스의 턱이 밀리고 갈기가 뒤따릅니다. 명중부터 11프레임 동안 보이는 검의 비율이 평균 59%에서 76%로 늘었습니다.","ticks":[230,230],"mode":"game","start":2017,"end":2221,"label":"G07  회수 후 회전베기"},{"k":"chain","lo":190,"hi":382,"title":"수동 연계의 마지막 모아베기","before":false,"speed":1,"mode":"live","hit":null,"offset":0,"code":"G15","start":2221,"end":2413,"label":"수정 후  수동 연계의 마지막 모아베기"},{"code":"G15","k":"chain","lo":240,"hi":281,"hit":256,"speed":5,"box":[882,0.518,0.556],"offset":190,"title":"참 모아베기  ·  첫 타","key":"1 수동 연계","l":"3프레임 동안 58.7도 역회전","r":"같은 방향으로 2.5도 진행","main":"첫 타에서 검이 튀던 구간을 고쳤습니다","note":"어깨를 스친 뒤 속도를 줄이고 크게 들어 올립니다. 이 구간은 수동 연계의 첫 타입니다.","ticks":[259,259],"mode":"game","start":2413,"end":2618,"label":"G15  참 모아베기  ·  첫 타"},{"code":"G15","k":"chain","lo":286,"hi":349,"hit":308,"speed":4,"box":[963,0.518,0.52],"offset":190,"title":"참 모아베기  ·  끝 타","key":"1 수동 연계","l":"명중부터 지면까지 20프레임","r":"명중부터 지면까지 10프레임","main":"작게 스친 뒤, 크게 찍는 마지막 한 방","note":"첫 타 57, 끝 타 650의 피해량은 같습니다. 무게가 실리는 구간과 회수 동작을 분리했습니다.","ticks":[328,318],"mode":"game","start":2618,"end":2870,"label":"G15  참 모아베기  ·  끝 타"},{"code":"G08","k":"triple","lo":343,"hi":395,"hit":368,"speed":4,"box":[990,0.476,0.52],"offset":335,"title":"3연타 후 회전베기","key":"1 회수 후 2","l":"기존 자동 카메라","r":"수정한 자동 카메라","main":"회수부터 회전까지, 검이 보이는 쪽으로","note":"기본 시점에서 명중 순간 보이는 검의 비율은 약 0.3%에서 80%로 늘었습니다. 다음은 같은 시점입니다.","ticks":[],"mode":"game","start":2870,"end":3078,"label":"G08  3연타 후 회전베기"},{"code":"G08","k":"triple","lo":363,"hi":386,"hit":368,"speed":8,"box":[811,0.433,0.546],"offset":335,"title":"같은 시점에서 본 회전베기","key":"1 회수 후 2","l":"명중부터 11프레임 평균 69%","r":"명중부터 11프레임 평균 92%","main":"시점을 맞춰도 칼날이 갈기 아래로 빠져나옵니다","note":"수정 버전의 카메라를 양쪽에 적용했습니다. 수치는 화면에 투영된 검에서 가려지지 않은 면적의 비율입니다.","ticks":[378,378],"mode":"lock","start":3078,"end":3262,"label":"G08  같은 시점에서 본 회전베기"},{"k":"triple","lo":0,"hi":428,"title":"자동 3연타  /  회전베기","before":false,"speed":1,"mode":"live","hit":null,"offset":0,"code":"G01 · G08","start":3262,"end":3690,"label":"수정 후  자동 3연타  /  회전베기"}];
+'use strict';
+const $=id=>document.getElementById(id),all=sel=>[...document.querySelectorAll(sel)];
+const F=n=>'F'+String(n).padStart(3,'0'),vid=$('pose'),film=$('film'),stage=$('stage'),ctx=$('stack').getContext('2d');
+const mobile=matchMedia('(max-width:590px)');
+const notes={
+ G01:['세 번의 명중, 세 번의 회수','각 타격은 명중하고 5프레임 뒤에 지면에 닿습니다. 세 번째는 땅에 더 깊게 박혀 오래 버팁니다. 이번에는 3연타 자체의 시간과 자세를 유지했습니다.'],
+ G02:['첫 타는 짧게 뽑고 다시 올립니다','F114에 맞고 F119에 땅에 닿은 뒤 F144에 뽑습니다.'],
+ G03:['두 번째도 지면까지 내려갑니다','첫 타 회수에서 이어지는 구간입니다. F036에 명중하고 F041에 고정됩니다.'],
+ G04:['마지막 타에 가장 길게 버팁니다','F043에 명중하고 F048에 고정합니다. F105에 뽑을 때까지 칼끝을 지면에 남깁니다.'],
+ G05:['명중부터 지면까지 23프레임 → 9프레임','검이 턱에 걸려 5프레임 동안 눌린 뒤 4프레임에 지면까지 내려갑니다. 땅에 박힌 칼끝을 축으로 무릎과 손목이 더 내려갑니다. F173에 검을 뽑고 F182에 다시 움직입니다.'],
+ G06:['칼끝이 멈춘 뒤 몸이 무게를 받습니다','단발 모아찍기 F107부터 잘라낸 구간입니다. 현재 동작은 F016에 검이 박히고 F066에 검을 뽑습니다. 뽑기와 복귀 시점은 유지했습니다.'],
+ G07:['접촉하고도 7프레임 동안 17.3도 회전','쓰러진 보스의 턱이 먼저 밀리고 갈기가 뒤따릅니다. 명중부터 11프레임 동안 보이는 검의 비율은 평균 59%에서 76%로 늘었습니다. 전투 비교 00:33에서 확인하세요.'],
+ G08:['회전이 이어지면서 검이 턱 아래를 지납니다','3연타 뒤 서 있는 적의 턱 아래를 통과합니다. 같은 시점에서 명중부터 11프레임 동안 보이는 검의 평균 면적은 약 69%에서 92%로 늘었습니다. 전투 비교 00:51에서 확인하세요.'],
+ G09:['10.7도 되돌아가던 검이 앞으로 15.9도 진행','F026에서 F032까지 검의 수평 방향을 비교하세요. 검은 같은 방향으로 빠져나갑니다. 전투에서는 턱이 옆으로 들린 뒤 어깨와 갈기가 따라옵니다.'],
+ G10:['한 번 찍고, 검을 뽑은 뒤 회전합니다','F114 타격부터 F123 지면 고정, F173 뽑기, F191 회전 시작, F223 두 번째 명중까지를 한 번의 입력 기록으로 재생합니다.'],
+ G11:['명중부터 지면까지 26프레임 → 7프레임','F074에 뽑고 F083에 조작이 돌아옵니다. 이전보다 13프레임 빠릅니다. 돌진하는 보스를 앞에 두고도 검을 뽑은 쪽에서 바로 준비 자세로 돌아갑니다.'],
+ G12:['명중부터 지면까지 13프레임 → 7프레임','F061에 맞고 F068에 땅에 박힙니다. F106에 뽑고 F115에 조작이 돌아옵니다. 보스가 돌진을 준비해도 검이 반대편으로 튀지 않게 했습니다.'],
+ G13:['두 번째 빛에 놓는 짧은 모아베기','이 연습의 접촉에서는 머리가 검을 받쳐 줍니다. 지면에 박히는 모아찍기와 끝 자세가 다릅니다.'],
+ G15:['첫 타의 역회전을 줄이고 마지막 한 방을 강조했습니다','F066에 가볍게 스친 뒤 다시 크게 들어 F118에 내리칩니다. 끝 타는 명중 10프레임 뒤 지면에 닿습니다. 자동 3연타와 입력이 다른 수동 연계입니다.'],
+ G16:['수동으로 세 번 모으고 네 번 맞힙니다','마지막 모아베기의 짧은 첫 타와 큰 끝 타를 분리했습니다. G38과 G39에서 각각의 동작을 따로 볼 수 있습니다.'],
+ G26:['집중 가로베기도 끝까지 같은 방향으로','명중 직후에도 진행 방향을 유지하고 어깨와 손목이 칼을 따라갑니다.'],
+ G28:['도약 후 착지할 때 검의 여유 공간을 확인합니다','검의 가장 아래쪽이 지면을 뚫지 않도록 보정한 기존 동작을 유지했습니다.'],
+ G31:['구르며 검을 몸 옆으로 펼칩니다','손잡이를 놓지 않고 몸이 일어나는 기존 동작입니다. 무릎과 칼날이 지면에 가장 가까워지는 자세를 확인할 수 있습니다.'],
+ G38:['스친 직후 3프레임의 역회전을 없앴습니다','접촉 직후 58.7도 되감기던 검을 같은 방향으로 2.5도 더 보낸 뒤 다시 들어 올립니다.'],
+ G39:['마지막 명중부터 지면까지 20프레임 → 10프레임','내려찍기 직전에 크게 들어 올리고, 명중한 뒤 끝까지 내립니다. 앞선 작은 베기는 G38에서 확인하세요.']
+};
+const pin={G05:123,G06:16,G07:39,G08:40,G09:32,G10:123,G11:38,G12:68,G15:128,G16:312,G26:33,G38:69,G39:48};
+const playList=[
+ [0,'단발 모아찍기 후 회전베기','4 풀차징 후 검을 뽑고 2'],
+ [282,'기본 내려베기','1 짧게'],
+ [388,'기본 가로베기','2 짧게'],
+ [470,'1단계 모아베기','1을 첫 번째 빛에 놓기'],
+ [595,'2단계 모아베기','1을 두 번째 빛에 놓기'],
+ [743,'수동 모아베기 연계','1을 세 번 따로 모으기'],
+ [1125,'자동 3연타 후 회전베기','1 풀차징 후 검을 뽑고 2']
+].map(([start,label,key])=>({start,label,key}));
+let segment=null,fromStart=true,clip,frame=0,rate=1,loop=true,kind='pair',only=false,tab='lab',series=[],chosen=-1,token=0,pending=0;
+function el(tag,text,cl){
+ const e=document.createElement(tag);if(text)e.textContent=text;if(cl)e.className=cl;return e
+}
+function on(el,s){el.setAttribute('aria-pressed',String(!!s))}
+function list(){
+ const q=$('filter').value.replace(/\s+/g,'').toLowerCase();
+ const show=data.filter(d=>(!only||d.pair)&&[d.name,d.key,d.input].some(s=>s.toLowerCase().replace(/\s+/g,'').includes(q)));
+ $('count').textContent=show.length;$('list').replaceChildren();
+ for(const d of show){
+  const row=el('button'),im=el('img'),wrap=el('span'),code=el('span',d.key,'code');
+  row.dataset.key=d.key;row.setAttribute('aria-current',String(clip?.key===d.key));
+  im.alt='';im.src='review/'+d.key+'.jpg';im.loading='lazy';
+  if(d.pair)code.append(el('em','전후'));
+  wrap.append(code,el('span',d.name,'name'));row.append(im,wrap);
+  row.onclick=()=>{select(d);if(innerWidth<=870)$('lab').scrollIntoView({block:'start'})};
+  $('list').append(row);
+ }
+ if(!show.length)$('list').append(el('p','해당하는 동작이 없습니다.'));
+}
+function updateList(){
+ const list=$('list');
+ for(const q of list.children)q.setAttribute('aria-current',String(q.dataset.key===clip.key));
+ const sel=list.querySelector('[aria-current="true"]');
+ if(sel){
+  const a=sel.getBoundingClientRect(),b=list.getBoundingClientRect();
+  if(a.top<b.top||a.bottom>b.bottom)list.scrollTop+=a.top-b.top-list.clientHeight*.35;
+ }
+}
+function paint(){
+ if(!mobile.matches||!stage.classList.contains('pair')||vid.readyState<2||!vid.videoWidth)return;
+ const w=vid.videoWidth/2,h=vid.videoHeight;
+ for(let i=0;i<2;i++)ctx.drawImage(vid,i*w,0,w,h,0,i*720,1024,720);
+}
+function indicator(index){
+ frame=Math.max(0,Math.min(clip.frames-1,index));$('range').value=frame;$('frame').textContent=F(frame);
+ $('fill').style.width=100*frame/(clip.frames-1)+'%';
+ const p=clip.phases.filter(x=>x[0]<=frame).at(-1);
+ $('phase').textContent=p?.[1]||'준비';
+ $('range').setAttribute('aria-valuetext',F(frame)+' '+$('phase').textContent);
+ $('clip3d').href='Motions/'+clip.key+'/'+clip.key+'.html?frame='+frame+(kind==='edge'?'&mode=blade':'');
+ $('view3d').href='Cinder_Motion.html?frame='+frame+(kind==='edge'?'&model=blade':'')+'#'+clip.id;
+}
+function seek(i,manual=true){
+ if(manual){
+  fromStart=false;
+  if(segment&&(i<segment[0]||i>segment[1]))setSegment(null)
+ }
+ vid.pause();indicator(Math.round(i));pending=frame;showPlaying();
+ if(vid.readyState>=1)vid.currentTime=(frame+.25)/60
+}
+function toggle(){
+ if(!vid.paused){vid.pause();return}
+ if(segment&&(frame<segment[0]||frame>=segment[1]))seek(segment[0],false);
+ else if(fromStart||frame===clip.frames-1)seek(0);
+ fromStart=false;
+ vid.playbackRate=rate;vid.play().catch(e=>{if(e.name!=='AbortError')message('재생 버튼을 다시 눌러주세요.')});
+}
+function message(s){$('note').textContent=s;$('note').hidden=!s}
+function showPlaying(){
+ $('play').textContent=vid.paused?(fromStart?'처음부터 재생':'▶  재생'):'Ⅱ  정지';
+ if(!vid.paused)message('');
+}
+function follow(){
+ if(tab==='lab'&&!vid.paused){
+  let f=Math.floor(vid.currentTime*60+.001);
+  if(segment&&(f>segment[1]||f<segment[0]-1)){vid.currentTime=(segment[0]+.15)/60;f=segment[0]}
+  indicator(f);paint()
+ }
+ requestAnimationFrame(follow)
+}
+function source(mode,n,continuePlay){
+ kind=mode;
+ for(const m of ['pair','solo','edge'])on($(m),kind===m);
+ stage.className='stage '+(!clip.pair?'alone':mode==='solo'?'half':'pair');
+ const file=clip.pair?'review/'+clip.key+(mode==='edge'?'-blade':'')+'.mp4':'Motions/'+clip.key+'/'+clip.key+'.mp4';
+ $('getPair').textContent=!clip.pair?'분리 영상 MP4 ↓':mode==='edge'?'검 비교 MP4 ↓':'전후 비교 MP4 ↓';
+ $('getPair').href=file;
+ vid.pause();message('');pending=n;indicator(n);ctx.clearRect(0,0,1024,1440);
+ const id=++token;
+ const load=()=>{
+  if(id!==token)return;
+  vid.loop=loop;vid.playbackRate=rate;seek(pending,false);
+  if(continuePlay)toggle()
+ };
+ if(vid.getAttribute('src')!==file||vid.readyState===0){
+  vid.onloadedmetadata=load;vid.src=file;vid.load()
+ }else load()
+}
+function mode(name){if(!$(name).disabled&&!$(name).hidden)source(name,frame,!vid.paused)}
+function setSegment(bounds){
+ segment=bounds;$('segment').hidden=!bounds;
+ if($('focus')){on($('focus'),!!bounds);$('focus').textContent=bounds?'타격 반복 해제':'타격만 반복'}
+ if(bounds){
+  $('segment').style.left=100*bounds[0]/(clip.frames-1)+'%';
+  $('segment').style.width=100*(bounds[1]-bounds[0])/(clip.frames-1)+'%';
+  vid.loop=loop=true;on($('loop'),true);
+  fromStart=false;seek(bounds[0],false);toggle()
+ }
+}
+function isolate(){
+ if(segment){setSegment(null);return}
+ const hits=clip.new[4],hit=hits.reduce((a,b)=>Math.abs(b-frame)<Math.abs(a-frame)?b:a);
+ const i=hits.indexOf(hit),last=i>0?hits[i-1]:-1,next=hits[i+1]??clip.frames;
+ const maxdown=Math.max(hit+27,...clip.new[43].concat(clip.old[43]).filter(f=>f>hit&&f<next).map(f=>f+9));
+ setSegment([Math.max(last+1,hit-23),Math.min(next-1,maxdown)])
+}
+function chooseMarks(){
+ $('marks').replaceChildren();$('events').replaceChildren();
+ const add=(q,title,cl='')=>{
+  const btn=el('button',title,cl);btn.append(el('b',F(q)));btn.onclick=()=>seek(q);btn.dataset.tick=q;$('events').append(btn);
+ };
+ if(clip.new[4].length){
+  const focus=el('button','타격만 반복');focus.id='focus';focus.onclick=isolate;on(focus,false);$('events').append(focus)
+ }
+ add(0,'처음');
+ const points=[];
+ for(const [code,title] of [[4,'명중'],[43,'지면 고정'],[44,'검 뽑기']]){
+  for(const [j,q]of clip.new[code].entries()){
+   const cl=code===4?'hit':'';
+   const mark=el('i','',cl);mark.style.left=(100*q/(clip.frames-1))+'%';$('marks').append(mark);
+   points.push([q,(clip.new[code].length>1?(j+1)+'타 ':'')+title,cl]);
+  }
+ }
+ if(!points.length)for(const [n,phase]of clip.phases.slice(1))points.push([n,phase]);
+ for(const p of points.sort((a,b)=>a[0]-b[0]))add(...p);
+ if(clip.pair&&clip.new[43].length&&clip.old[43][0]!==clip.new[43][0])add(clip.old[43][0],'이전 고정','hit');
+ if(clip.pair&&!clip.new[43].length)add(pin[clip.key]??clip.peak,'접촉 직후');
+ if(['G05','G07','G08','G09'].includes(clip.key)){
+  const a=el('a','비교 사진 ↗');a.id='framesLink';a.href='review/'+clip.key+'-frames.jpg';a.target='_blank';a.rel='noopener';$('events').append(a)
+ }
+}
+const jumps={G01:15,G02:15,G03:15,G04:15,G05:2,G06:3,G07:9,G08:13,G09:7,G10:1,G11:4,G12:5,G15:11,G16:10,G38:11,G39:12};
+const actual=['G05','G11','G09','G12','G13','G16','G01'];
+const combat=['G10','G10','G05','G06','G11','G12','G09','G09','G09','G07','G16','G38','G39','G08','G08','G01'];
+let filmJump=0;
+function select(d,n){
+ const target=jumps[d.key];
+ $('clipFilm').hidden=target==null&&d.key!=='G13';
+ $('clipFilm').onclick=()=>{switchTab(target==null?'play':'movie');goTo(target??4,true)};
+ $('backHome').href='index.html#'+d.key;
+ setSegment(null);clip=d;fromStart=true;
+ for(const [id,value] of [['code',d.key],['title',d.name],['end','/ '+F(d.frames-1)+'  ·  60 fps'],['input',d.bind+'　·　'+d.input]])$(id).textContent=value;
+ const note=notes[d.key]||[d.name+' 동작 유지','이 입력에서 무기와 몸의 궤적을 유지했습니다. 단계별 버튼으로 각 자세를 확인할 수 있습니다.'];
+ $('line').textContent=note[0];$('desc').textContent=note[1];
+ $('pair').hidden=!d.pair;$('edge').hidden=!d.blade;$('solo').hidden=!d.pair;
+ $('range').max=d.frames-1;chooseMarks();
+ source(d.pair?'pair':'solo',n??pin[d.key]??d.new[4][0]??d.phases[1]?.[0]??0,false);
+ updateList();
+ try{history.replaceState(null,'','#'+clip.key)}catch{}
+}
+function timestamp(t){
+ const s=Math.floor(t/60);
+ return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')
+}
+function section(i){
+ if(i<0||i===chosen||!series[i])return;
+ chosen=i;const p=series[i];
+ $('kind').textContent=(tab==='movie'?'전투 비교':'실시간 플레이')+'　/　'+timestamp(p.start)+'　/　'+(p.speed>1?'1/'+p.speed:'1')+'배속';
+ const target=(tab==='movie'?combat:actual)[i];
+ $('clipHere').hidden=!target;
+ $('clipHere').textContent=target+' · 모션 보기 ↗';
+ $('clipHere').onclick=()=>{
+  const d=data.find(q=>q.key===target);
+  $('filter').value='';
+  if(!d.pair)only=false;
+  on($('changed'),only);on($('all'),!only);
+  list();switchTab('lab');select(d);
+  if(innerWidth<=870)$('lab').scrollIntoView({block:'start'});
+ };
+ $('scene').textContent=p.label;$('reading').textContent=p.note||p.key||'같은 입력으로 녹화한 실제 게임 화면입니다.';
+ Array.from($('parts').children).forEach((e,j)=>e.setAttribute('aria-current',String(j===i)))
+}
+function switchTab(t){
+ if(t===tab)return;
+ vid.pause();film.pause();filmJump++;tab=t;
+ for(const btn of all('[data-tab]'))on(btn,t===btn.dataset.tab);
+ try{history.replaceState(null,'','#'+(t==='lab'?clip.key:t))}catch{}
+ $('lab').hidden=t!=='lab';$('comparison').hidden=t==='lab';
+ if(t==='lab'){
+  if(!vid.getAttribute('src'))select(clip);
+  $('backHome').href='index.html#'+clip.key;
+  paint();updateList();return
+ }
+ $('backHome').href='index.html';
+ series=t==='movie'?chapters:playList;
+ const name=t==='movie'?'Cinder_Impact_Review.mp4':'Cinder_Play_60fps.mp4';
+ film.src=name;film.poster=t==='movie'?'review/cover.jpg':'review/play.jpg';film.load();
+ $('original').href='https://github.com/bear2u/monster-hunter-clone-motion-capture/releases/download/motion-v3.2/'+name;
+ $('source').href=name;$('parts').replaceChildren();chosen=-1;
+ series.forEach((p,i)=>{
+  const b=el('button'),label=el('span',p.label);
+  label.append(el('small',p.speed>1?(p.key+' · 1/'+p.speed+'배속'):p.key||'실시간'));
+  b.append(el('b',timestamp(p.start)),label);
+  b.onclick=()=>goTo(i,true);
+  $('parts').append(b)
+ });section(0);
+}
+function goTo(i,autoplay){
+ const p=series[i];if(!p)return;
+ const id=++filmJump;
+ function jump(){
+  if(id!==filmJump)return;
+  film.currentTime=(p.start+.1)/60;section(i);
+  if(autoplay)film.play().catch(()=>{});
+  const selected=$('parts').children[i],box=$('parts');
+  if(selected)box.scrollTop+=selected.getBoundingClientRect().top-box.getBoundingClientRect().top-box.clientHeight*.33;
+ }
+ if(film.readyState>=1)jump();else film.addEventListener('loadedmetadata',jump,{once:true});
+ try{history.replaceState(null,'','#'+tab+'/'+(i+1))}catch{}
+ if(innerWidth<=870)$('comparison').scrollIntoView({block:'start'})
+}
+film.addEventListener('timeupdate',()=>{
+ if(tab==='lab')return;
+ let i=series.length-1;while(i>0&&series[i].start>film.currentTime*60+.01)i--;section(i)
+});
+$('filter').oninput=list;
+$('all').onclick=$('changed').onclick=e=>{only=e.currentTarget.id==='changed';on($('all'),!only);on($('changed'),only);list();updateList()};
+$('loop').onclick=()=>{if(segment)setSegment(null);vid.loop=loop=!loop;on($('loop'),loop)};
+$('left').onclick=()=>seek(frame-1);$('right').onclick=()=>seek(frame+1);
+$('range').oninput=e=>seek(+e.target.value);
+$('play').onclick=stage.onclick=toggle;
+stage.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();toggle()}};
+for(const x of ['pair','solo','edge'])$(x).onclick=()=>mode(x);
+for(const b of all('[data-rate]'))b.onclick=()=>{rate=+b.dataset.rate;vid.playbackRate=rate;for(const btn of all('[data-rate]'))on(btn,btn===b)};
+for(const b of all('[data-tab]'))b.onclick=()=>switchTab(b.dataset.tab);
+for(const k of ['pause','play','ended'])vid.addEventListener(k,showPlaying);
+vid.onseeked=vid.onloadeddata=paint;vid.onended=()=>{indicator(clip.frames-1);paint()};
+vid.onerror=()=>message('영상을 불러오지 못했습니다. 동작을 다시 선택해 주세요.');
+mobile.addEventListener('change',paint);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){vid.pause();film.pause()}});
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target===$('filter'))return;
+ const dir=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+ if(!dir&&e.code!=='Space')return;
+ if(e.code==='Space'&&e.target.matches('button,summary,a,video'))return;
+ e.preventDefault();
+ if(tab==='lab'){
+  if(dir)seek(frame+dir*(e.shiftKey?10:1));else if(!e.repeat)toggle()
+ }else if(dir){
+  film.pause();film.currentTime=Math.max(0,film.currentTime+dir*(e.shiftKey?10:1)/60)
+ }else if(!e.repeat)film.paused?film.play().catch(()=>{}):film.pause()
+});
+function route(){
+ const [id,part]=location.hash.slice(1).toUpperCase().split('/');
+ const d=data.find(q=>q.key===id)||data[4];
+ const movie=id==='MOVIE'||id==='PLAY';
+ only=!!d.pair;on($('changed'),only);on($('all'),!only);$('filter').value='';
+ if(movie){
+  clip=clip||d;
+  list();
+  switchTab(id.toLowerCase());
+  if(Number.isInteger(Number(part))&&part>0&&part<=series.length)goTo(+part-1,false);
+ }else{
+  if(tab!=='lab')switchTab('lab');
+  list();select(d)
+ }
+}
+window.addEventListener('hashchange',route);
+route();follow();
+</script>
+</html>
